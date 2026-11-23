@@ -1,0 +1,168 @@
+{
+  "dataset": "igt_2026_vacancy_rules",
+  "version": "0.1.0",
+  "status": "UNVERIFIED: values come from OCR + regex and must be checked against the PDFs",
+  "contains_personal_data": false,
+  "source": "Public notices from https://vagas.cfp.gov.tl/ ; OCR (Tesseract por) then regex extraction",
+  "institution_label": "the General Labour Inspectorate (IGT), Timor-Leste",
+  "corpus_source_label": "from the Civil Service Commission vacancy portal (vagas.cfp.gov.tl)",
+  "catalogue_title": "the General Labour Inspectorate (IGT), Timor-Leste 2026 recruitment: rule catalogue",
+  "rules": [],
+  "known_unprocessed": [],
+  "vacancies": [
+    {
+      "code": "CPI/23/2026",
+      "institution": "the General Labour Inspectorate (IGT), Timor-Leste",
+      "job_title": "Labour Inspector Trainee (Inspetor Traballu Estagiariu)",
+      "source_file": "IGT-23.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 17,
+          "max_age": 50,
+          "inclusive": true,
+          "reference_date_stated": false,
+          "reference_date_note": "The statute range is 17 to 50; the institution states a preference for 17 to 40."
+        },
+        "R04": {
+          "min_months": 24,
+          "field": "the professional area of the post"
+        },
+        "R09": {
+          "window_start": "2026-09-21",
+          "window_end": "2026-10-01",
+          "weekdays_only": true,
+          "items": []
+        }
+      },
+      "location": "Inspesaun Jeral Traballu- Delegasaun Territorial Baucau"
+    },
+    {
+      "code": "CPI/24/2026",
+      "institution": "the General Labour Inspectorate (IGT), Timor-Leste",
+      "job_title": "Labour Inspector Trainee (Inspetor Traballu Estagiariu)",
+      "source_file": "IGT-24.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 17,
+          "max_age": 50,
+          "inclusive": true,
+          "reference_date_stated": false,
+          "reference_date_note": "The statute range is 17 to 50; the institution states a preference for 17 to 40."
+        },
+        "R04": {
+          "min_months": 24,
+          "field": "the professional area of the post"
+        },
+        "R09": {
+          "window_start": "2026-09-21",
+          "window_end": "2026-10-01",
+          "weekdays_only": true,
+          "items": []
+        }
+      },
+      "salary_usd": 343,
+      "location": "Inspesaun Jeral Traballu- Delegasaun Territorial Bobonaro"
+    },
+    {
+      "code": "CPI/25/2026",
+      "institution": "the General Labour Inspectorate (IGT), Timor-Leste",
+      "job_title": "Labour Inspector Trainee (Inspetor Traballu Estagiariu)",
+      "source_file": "IGT-25.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 17,
+          "max_age": 50,
+          "inclusive": true,
+          "reference_date_stated": false,
+          "reference_date_note": "The statute range is 17 to 50; the institution states a preference for 17 to 40."
+        },
+        "R04": {
+          "min_months": 24,
+          "field": "the professional area of the post"
+        },
+        "R09": {
+          "window_start": "2026-09-21",
+          "window_end": "2026-10-01",
+          "weekdays_only": true,
+          "items": []
+        }
+      },
+      "salary_usd": 343,
+      "location": "Inspesaun Jeral Traballu- Delegasaun Territorial Ermera"
+    },
+    {
+      "code": "CPI/26/2026",
+      "institution": "the General Labour Inspectorate (IGT), Timor-Leste",
+      "job_title": "Labour Inspector Trainee (Inspetor Traballu Estagiariu)",
+      "source_file": "IGT-26.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 17,
+          "max_age": 50,
+          "inclusive": true,
+          "reference_date_stated": false,
+          "reference_date_note": "The statute range is 17 to 50; the institution states a preference for 17 to 40."
+        },
+        "R04": {
+          "min_months": 24,
+          "field": "the professional area of the post"
+        },
+        "R09": {
+          "window_start": "2026-09-21",
+          "window_end": "2026-10-01",
+          "weekdays_only": true,
+          "items": []
+        }
+      },
+      "salary_usd": 343,
+      "location": "Inspesaun Jeral Traballu- Delegasaun Territorial Manatuto"
+    },
+    {
+      "code": "CPI/27/2026",
+      "institution": "the General Labour Inspectorate (IGT), Timor-Leste",
+      "job_title": "Labour Inspector Trainee (Inspetor Traballu Estagiariu)",
+      "source_file": "IGT-27.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 17,
+          "max_age": 50,
+          "inclusive": true,
+          "reference_date_stated": false,
+          "reference_date_note": "The statute range is 17 to 50; the institution states a preference for 17 to 40."
+        },
+        "R04": {
+          "min_months": 24,
+          "field": "the professional area of the post"
+        },
+        "R09": {
+          "window_start": "2026-09-21",
+          "window_end": "2026-10-01",
+          "weekdays_only": true,
+          "items": []
+        }
+      },
+      "salary_usd": 343,
+      "location": "Inspesaun Jeral Traballu- Delegasaun Territorial Manufahi"
+    }
+  ]
+}

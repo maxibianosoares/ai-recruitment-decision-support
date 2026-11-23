@@ -1,0 +1,126 @@
+{
+  "dataset": "gp_2026_vacancy_rules",
+  "version": "0.1.0",
+  "status": "UNVERIFIED: values come from OCR + regex and must be checked against the PDFs",
+  "contains_personal_data": false,
+  "source": "Public notices from https://vagas.cfp.gov.tl/ ; OCR (Tesseract por) then regex extraction",
+  "institution_label": "the Prison Guard service (Guarda Prisional), Ministry of Justice, Timor-Leste",
+  "corpus_source_label": "from the Civil Service Commission vacancy portal (vagas.cfp.gov.tl)",
+  "catalogue_title": "the Prison Guard service (Guarda Prisional), Ministry of Justice, Timor-Leste 2026 recruitment: rule catalogue",
+  "rules": [],
+  "known_unprocessed": [],
+  "vacancies": [
+    {
+      "code": "AAP/7/2026",
+      "institution": "the Prison Guard service (Guarda Prisional), Ministry of Justice, Timor-Leste",
+      "job_title": "Prison Guard / Penitentiary Officer (Guarda Prisional)",
+      "source_file": "AAP-7-2026-GUARDA-PRIJAUN.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 18,
+          "max_age": 35,
+          "inclusive": true,
+          "reference_date_stated": false
+        },
+        "R03": {
+          "required_level": "secondary",
+          "education_text": "Completed secondary school (year 12), diploma legalised"
+        },
+        "R09": {
+          "window_start": "2026-08-03",
+          "window_end": "2026-08-14",
+          "weekdays_only": true,
+          "items": []
+        }
+      }
+    },
+    {
+      "code": "AAP/8/2026",
+      "institution": "the Prison Guard service (Guarda Prisional), Ministry of Justice, Timor-Leste",
+      "job_title": "Prison Guard / Penitentiary Officer (Guarda Prisional)",
+      "source_file": "AAP-8-2026-GUARDA-PRIJAUN.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 18,
+          "max_age": 35,
+          "inclusive": true,
+          "reference_date_stated": false
+        },
+        "R03": {
+          "required_level": "secondary",
+          "education_text": "Completed secondary school (year 12), diploma legalised"
+        },
+        "R09": {
+          "window_start": "2026-08-03",
+          "window_end": "2026-08-14",
+          "weekdays_only": true,
+          "items": []
+        }
+      }
+    },
+    {
+      "code": "AAP/9/2026",
+      "institution": "the Prison Guard service (Guarda Prisional), Ministry of Justice, Timor-Leste",
+      "job_title": "Prison Guard / Penitentiary Officer (Guarda Prisional)",
+      "source_file": "AAP-9-2026-GUARDA-PRIJAUN.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 18,
+          "max_age": 35,
+          "inclusive": true,
+          "reference_date_stated": false
+        },
+        "R03": {
+          "required_level": "secondary",
+          "education_text": "Completed secondary school (year 12), diploma legalised"
+        },
+        "R09": {
+          "window_start": "2026-08-03",
+          "window_end": "2026-08-14",
+          "weekdays_only": true,
+          "items": []
+        }
+      }
+    },
+    {
+      "code": "AAP/10/2026",
+      "institution": "the Prison Guard service (Guarda Prisional), Ministry of Justice, Timor-Leste",
+      "job_title": "Prison Guard / Penitentiary Officer (Guarda Prisional)",
+      "source_file": "AAP-10-2026-GUARDA-PRIJAUN.pdf",
+      "verification": {
+        "status": "ocr_unverified",
+        "note": "Fields found by regex on OCR text; check against the PDF before use."
+      },
+      "requirements": {
+        "R02": {
+          "min_age": 18,
+          "max_age": 35,
+          "inclusive": true,
+          "reference_date_stated": false
+        },
+        "R03": {
+          "required_level": "secondary",
+          "education_text": "Completed secondary school (year 12), diploma legalised"
+        },
+        "R09": {
+          "window_start": "2026-08-03",
+          "window_end": "2026-08-14",
+          "weekdays_only": true,
+          "items": []
+        }
+      }
+    }
+  ]
+}

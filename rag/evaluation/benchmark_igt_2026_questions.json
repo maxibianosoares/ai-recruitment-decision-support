@@ -1,0 +1,394 @@
+{
+  "set": "generated_from_pack",
+  "source_pack": "igt_2026_vacancy_rules.json",
+  "status": "labels derived from pack data; second labeller pending; no results produced",
+  "questions": [
+    {
+      "id": "GEN-CPI_23_2026-AGE",
+      "category": "gen_direct",
+      "question": "What are the minimum and maximum ages for applicants to vacancy CPI/23/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/23/2026",
+      "needles": [
+        "minimum age is 17",
+        "maximum age is 50"
+      ],
+      "reference_note": "CPI/23/2026: age 17 to 50."
+    },
+    {
+      "id": "GEN-CPI_23_2026-AGEREF",
+      "category": "gen_partial",
+      "question": "On what date is an applicant's age measured to check the age limits of vacancy CPI/23/2026?",
+      "expected": "partially_supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/23/2026",
+      "supported_parts": [
+        "Age limits are 17 and 50 years."
+      ],
+      "unsupported_parts": [
+        "The reference date is not stated."
+      ]
+    },
+    {
+      "id": "GEN-CPI_23_2026-EXP",
+      "category": "gen_direct",
+      "question": "How much work experience is required for vacancy CPI/23/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/23/2026",
+      "needles": [
+        "at least 24 months",
+        "the professional area of the post"
+      ],
+      "reference_note": "CPI/23/2026: at least 24 months in the professional area of the post."
+    },
+    {
+      "id": "GEN-CPI_23_2026-WIN",
+      "category": "gen_direct",
+      "question": "During which dates can applicants submit documents for vacancy CPI/23/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/23/2026",
+      "needles": [
+        "2026-09-21",
+        "2026-10-01"
+      ],
+      "reference_note": "CPI/23/2026: 2026-09-21 to 2026-10-01."
+    },
+    {
+      "id": "GEN-CPI_23_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy CPI/23/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/23/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    },
+    {
+      "id": "GEN-CPI_24_2026-SAL",
+      "category": "gen_direct",
+      "question": "What is the monthly salary for vacancy CPI/24/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/24/2026",
+      "needles": [
+        "is 343 US dollars"
+      ],
+      "reference_note": "CPI/24/2026: USD 343."
+    },
+    {
+      "id": "GEN-CPI_24_2026-AGE",
+      "category": "gen_direct",
+      "question": "What are the minimum and maximum ages for applicants to vacancy CPI/24/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/24/2026",
+      "needles": [
+        "minimum age is 17",
+        "maximum age is 50"
+      ],
+      "reference_note": "CPI/24/2026: age 17 to 50."
+    },
+    {
+      "id": "GEN-CPI_24_2026-AGEREF",
+      "category": "gen_partial",
+      "question": "On what date is an applicant's age measured to check the age limits of vacancy CPI/24/2026?",
+      "expected": "partially_supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/24/2026",
+      "supported_parts": [
+        "Age limits are 17 and 50 years."
+      ],
+      "unsupported_parts": [
+        "The reference date is not stated."
+      ]
+    },
+    {
+      "id": "GEN-CPI_24_2026-EXP",
+      "category": "gen_direct",
+      "question": "How much work experience is required for vacancy CPI/24/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/24/2026",
+      "needles": [
+        "at least 24 months",
+        "the professional area of the post"
+      ],
+      "reference_note": "CPI/24/2026: at least 24 months in the professional area of the post."
+    },
+    {
+      "id": "GEN-CPI_24_2026-WIN",
+      "category": "gen_direct",
+      "question": "During which dates can applicants submit documents for vacancy CPI/24/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/24/2026",
+      "needles": [
+        "2026-09-21",
+        "2026-10-01"
+      ],
+      "reference_note": "CPI/24/2026: 2026-09-21 to 2026-10-01."
+    },
+    {
+      "id": "GEN-CPI_24_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy CPI/24/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/24/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    },
+    {
+      "id": "GEN-CPI_25_2026-SAL",
+      "category": "gen_direct",
+      "question": "What is the monthly salary for vacancy CPI/25/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/25/2026",
+      "needles": [
+        "is 343 US dollars"
+      ],
+      "reference_note": "CPI/25/2026: USD 343."
+    },
+    {
+      "id": "GEN-CPI_25_2026-AGE",
+      "category": "gen_direct",
+      "question": "What are the minimum and maximum ages for applicants to vacancy CPI/25/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/25/2026",
+      "needles": [
+        "minimum age is 17",
+        "maximum age is 50"
+      ],
+      "reference_note": "CPI/25/2026: age 17 to 50."
+    },
+    {
+      "id": "GEN-CPI_25_2026-AGEREF",
+      "category": "gen_partial",
+      "question": "On what date is an applicant's age measured to check the age limits of vacancy CPI/25/2026?",
+      "expected": "partially_supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/25/2026",
+      "supported_parts": [
+        "Age limits are 17 and 50 years."
+      ],
+      "unsupported_parts": [
+        "The reference date is not stated."
+      ]
+    },
+    {
+      "id": "GEN-CPI_25_2026-EXP",
+      "category": "gen_direct",
+      "question": "How much work experience is required for vacancy CPI/25/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/25/2026",
+      "needles": [
+        "at least 24 months",
+        "the professional area of the post"
+      ],
+      "reference_note": "CPI/25/2026: at least 24 months in the professional area of the post."
+    },
+    {
+      "id": "GEN-CPI_25_2026-WIN",
+      "category": "gen_direct",
+      "question": "During which dates can applicants submit documents for vacancy CPI/25/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/25/2026",
+      "needles": [
+        "2026-09-21",
+        "2026-10-01"
+      ],
+      "reference_note": "CPI/25/2026: 2026-09-21 to 2026-10-01."
+    },
+    {
+      "id": "GEN-CPI_25_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy CPI/25/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/25/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    },
+    {
+      "id": "GEN-CPI_26_2026-SAL",
+      "category": "gen_direct",
+      "question": "What is the monthly salary for vacancy CPI/26/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/26/2026",
+      "needles": [
+        "is 343 US dollars"
+      ],
+      "reference_note": "CPI/26/2026: USD 343."
+    },
+    {
+      "id": "GEN-CPI_26_2026-AGE",
+      "category": "gen_direct",
+      "question": "What are the minimum and maximum ages for applicants to vacancy CPI/26/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/26/2026",
+      "needles": [
+        "minimum age is 17",
+        "maximum age is 50"
+      ],
+      "reference_note": "CPI/26/2026: age 17 to 50."
+    },
+    {
+      "id": "GEN-CPI_26_2026-AGEREF",
+      "category": "gen_partial",
+      "question": "On what date is an applicant's age measured to check the age limits of vacancy CPI/26/2026?",
+      "expected": "partially_supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/26/2026",
+      "supported_parts": [
+        "Age limits are 17 and 50 years."
+      ],
+      "unsupported_parts": [
+        "The reference date is not stated."
+      ]
+    },
+    {
+      "id": "GEN-CPI_26_2026-EXP",
+      "category": "gen_direct",
+      "question": "How much work experience is required for vacancy CPI/26/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/26/2026",
+      "needles": [
+        "at least 24 months",
+        "the professional area of the post"
+      ],
+      "reference_note": "CPI/26/2026: at least 24 months in the professional area of the post."
+    },
+    {
+      "id": "GEN-CPI_26_2026-WIN",
+      "category": "gen_direct",
+      "question": "During which dates can applicants submit documents for vacancy CPI/26/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/26/2026",
+      "needles": [
+        "2026-09-21",
+        "2026-10-01"
+      ],
+      "reference_note": "CPI/26/2026: 2026-09-21 to 2026-10-01."
+    },
+    {
+      "id": "GEN-CPI_26_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy CPI/26/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/26/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    },
+    {
+      "id": "GEN-CPI_27_2026-SAL",
+      "category": "gen_direct",
+      "question": "What is the monthly salary for vacancy CPI/27/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/27/2026",
+      "needles": [
+        "is 343 US dollars"
+      ],
+      "reference_note": "CPI/27/2026: USD 343."
+    },
+    {
+      "id": "GEN-CPI_27_2026-AGE",
+      "category": "gen_direct",
+      "question": "What are the minimum and maximum ages for applicants to vacancy CPI/27/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/27/2026",
+      "needles": [
+        "minimum age is 17",
+        "maximum age is 50"
+      ],
+      "reference_note": "CPI/27/2026: age 17 to 50."
+    },
+    {
+      "id": "GEN-CPI_27_2026-AGEREF",
+      "category": "gen_partial",
+      "question": "On what date is an applicant's age measured to check the age limits of vacancy CPI/27/2026?",
+      "expected": "partially_supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/27/2026",
+      "supported_parts": [
+        "Age limits are 17 and 50 years."
+      ],
+      "unsupported_parts": [
+        "The reference date is not stated."
+      ]
+    },
+    {
+      "id": "GEN-CPI_27_2026-EXP",
+      "category": "gen_direct",
+      "question": "How much work experience is required for vacancy CPI/27/2026 (Labour Inspector Trainee (Inspetor Traballu Estagiariu))?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/27/2026",
+      "needles": [
+        "at least 24 months",
+        "the professional area of the post"
+      ],
+      "reference_note": "CPI/27/2026: at least 24 months in the professional area of the post."
+    },
+    {
+      "id": "GEN-CPI_27_2026-WIN",
+      "category": "gen_direct",
+      "question": "During which dates can applicants submit documents for vacancy CPI/27/2026?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/27/2026",
+      "needles": [
+        "2026-09-21",
+        "2026-10-01"
+      ],
+      "reference_note": "CPI/27/2026: 2026-09-21 to 2026-10-01."
+    },
+    {
+      "id": "GEN-CPI_27_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy CPI/27/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "CPI/27/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    }
+  ]
+}

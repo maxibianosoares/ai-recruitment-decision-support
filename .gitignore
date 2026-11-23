@@ -84,3 +84,6 @@ transformers_cache/
 *.temp
 hitl_inbox/
 reports/
+
+# OCR cache (berisi nama kandidat dari daftar hasil)
+knowledge_base/ocr_cache/

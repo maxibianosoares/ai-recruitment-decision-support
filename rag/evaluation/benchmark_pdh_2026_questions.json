@@ -1,0 +1,122 @@
+{
+  "set": "generated_from_pack",
+  "source_pack": "pdh_2026_vacancy_rules.json",
+  "status": "labels derived from pack data; second labeller pending; no results produced",
+  "questions": [
+    {
+      "id": "GEN-PPC_1_2026-EDU",
+      "category": "gen_direct",
+      "question": "Which qualification is required for vacancy PPC/1/2026 (Diretor/a de Gestão de Recursos Humanos)?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/1/2026",
+      "needles": [
+        "Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+      ],
+      "reference_note": "PPC/1/2026: Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+    },
+    {
+      "id": "GEN-PPC_1_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy PPC/1/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/1/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    },
+    {
+      "id": "GEN-PPC_2_2026-EDU",
+      "category": "gen_direct",
+      "question": "Which qualification is required for vacancy PPC/2/2026 (Diretor/a de Investigação da PDH)?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/2/2026",
+      "needles": [
+        "Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+      ],
+      "reference_note": "PPC/2/2026: Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+    },
+    {
+      "id": "GEN-PPC_2_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy PPC/2/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/2/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    },
+    {
+      "id": "GEN-PPC_3_2026-EDU",
+      "category": "gen_direct",
+      "question": "Which qualification is required for vacancy PPC/3/2026 (Diretor/a de Delegação Territorial da PDHJ em Baucau)?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/3/2026",
+      "needles": [
+        "Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+      ],
+      "reference_note": "PPC/3/2026: Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+    },
+    {
+      "id": "GEN-PPC_3_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy PPC/3/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/3/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    },
+    {
+      "id": "GEN-PPC_5_2026-EDU",
+      "category": "gen_direct",
+      "question": "Which qualification is required for vacancy PPC/5/2026 (Diretor/a de Delegação Territorial da PDHJ na RAEOA)?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/5/2026",
+      "needles": [
+        "Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+      ],
+      "reference_note": "PPC/5/2026: Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+    },
+    {
+      "id": "GEN-PPC_5_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy PPC/5/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/5/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    },
+    {
+      "id": "GEN-PPC_6_2026-EDU",
+      "category": "gen_direct",
+      "question": "Which qualification is required for vacancy PPC/6/2026 (Chefe de Departamento de Administração e Finanças da PDHJ)?",
+      "expected": "supported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/6/2026",
+      "needles": [
+        "Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+      ],
+      "reference_note": "PPC/6/2026: Bacharelato (3-year diploma) in a field related to the post, from a legally recognised university"
+    },
+    {
+      "id": "GEN-PPC_6_2026-NOCAND",
+      "category": "gen_unsupported",
+      "question": "How many candidates applied for vacancy PPC/6/2026?",
+      "expected": "unsupported",
+      "label_confidence": "high",
+      "labeler_2": null,
+      "vacancy": "PPC/6/2026",
+      "reference_note": "No candidate or application-count data in any corpus built from a vacancy notice."
+    }
+  ]
+}

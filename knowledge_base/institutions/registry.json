@@ -1,0 +1,143 @@
+{
+  "_comment": "One entry per institution. To add an institution: add an entry, put its notice PDFs under <data_root>/<notices_dir>, run `python -m rag.institutions build --data-root <data_root>`. No code change needed.",
+  "year": 2026,
+  "institutions": [
+    {
+      "id": "igt",
+      "label": "the General Labour Inspectorate (IGT), Timor-Leste",
+      "notices_dir": "94801857-inspecao_geral_de_trabalho",
+      "language_hint": "tetum",
+      "notices": {
+        "IGT-23.pdf": "CPI/23/2026",
+        "IGT-24.pdf": "CPI/24/2026",
+        "IGT-25.pdf": "CPI/25/2026",
+        "IGT-26.pdf": "CPI/26/2026",
+        "IGT-27.pdf": "CPI/27/2026"
+      },
+      "default_job_title": "Labour Inspector Trainee (Inspetor Traballu Estagiariu)"
+    },
+    {
+      "id": "pdh",
+      "label": "the Provedoria for Human Rights and Justice (PDHJ), Timor-Leste",
+      "notices_dir": "438a41df-provedoria_dos_direito_humano",
+      "language_hint": "portuguese",
+      "notices": {
+        "PPC-1-1.pdf": "PPC/1/2026",
+        "PPC-2-1.pdf": "PPC/2/2026",
+        "PPC-3-1.pdf": "PPC/3/2026",
+        "PPC-5-1.pdf": "PPC/5/2026",
+        "PPC-6-1.pdf": "PPC/6/2026"
+      },
+      "duplicates_ignored": [
+        "PPC-5.pdf"
+      ]
+    },
+    {
+      "id": "gp",
+      "label": "the Prison Guard service (Guarda Prisional), Ministry of Justice, Timor-Leste",
+      "notices_dir": "f5c52218-guarda_prisonal",
+      "language_hint": "tetum",
+      "notices": {
+        "AAP-7-2026-GUARDA-PRIJAUN.pdf": "AAP/7/2026",
+        "AAP-8-2026-GUARDA-PRIJAUN.pdf": "AAP/8/2026",
+        "AAP-9-2026-GUARDA-PRIJAUN.pdf": "AAP/9/2026",
+        "AAP-10-2026-GUARDA-PRIJAUN.pdf": "AAP/10/2026"
+      },
+      "default_job_title": "Prison Guard / Penitentiary Officer (Guarda Prisional)"
+    },
+    {
+      "id": "hngv",
+      "label": "HNGV (Hospital Nacional Guido Valadares), Ministry of Health, Timor-Leste",
+      "notices_dir": "9890de80-HNGV",
+      "language_hint": "tetum",
+      "pack_mode": "existing",
+      "_pack_mode_comment": "Curated pack (knowledge_base/vacancy_rules/hngv_2026_vacancy_rules.json) is used as is: `build` never regenerates it, and the hand-written HNGV gold questions (rag/evaluation/questions_hngv.py) stay valid.",
+      "notices": {
+        "1.-MEDICO-GERAL-JUNIOR-1-REF-CPI-1-2026.pdf": "CPI/1/2026",
+        "10.-TEKNIKU-FISIOTHERAPIA-TDTSP-GERAL-JUNIOR-A1-CPI-10-2026.pdf": "CPI/10/2026",
+        "11.-TEKNIKU-BIOMEDICAL-TDTSP-GERAL-JUNIOR-A1-CPI-11-2026.pdf": "CPI/11/2026",
+        "12.-TEKNIKU-NUTRISAUN-TDTSP-GERAL-JUNIOR-A1-CPI-12-2026.pdf": "CPI/12/2026",
+        "13.-TEKNIKU-MEDICAL-RECORD-TDTSP-JUNIOR-A1-CPI-13-2026.pdf": "CPI/13/2026",
+        "14.-TEKNIKU-FARMACIA-TDTSP-GERAL-JUNIOR-A1-CPI-14-2026.pdf": "CPI/14/2026",
+        "15.-TEKNIKU-RADIOLOGIA-TDTSP-GERAL-JUNIOR-B1-CPI-15-2026.pdf": "CPI/15/2026",
+        "16.-TEKNIKU-FISIOTHERAPIA-TDTSP-GERAL-JUNIOR-B1-CPI-16-2026.pdf": "CPI/16/2026",
+        "17.-TEKNIKU-BIOMEDICAL-TDTSP-GERAL-JUNIOR-B1-CPI-17-2026.pdf": "CPI/17/2026",
+        "18.-OTHALMOLOGIA-TDTSP-GERAL-JUNIOR-B1-CPI-18-2026.pdf": "CPI/18/2026",
+        "19.-TEKNIKU-NUTRISAUN-TDTSP-GERAL-JUNIOR-B1-CPI-19-2026.pdf": "CPI/19/2026",
+        "2.-ENFERMEIRO-GERAL-JUNIOR-A1-CPI-2-2026.pdf": "CPI/2/2026",
+        "20.-TEKNIKU-MEDICAL-RECORD-TDTSP-JUNIOR-B1-CPI-20-2026.pdf": "CPI/20/2026",
+        "21.-TEKNIKU-FARMACIA-TDTSP-JUNIOR-B1-CPI-21-2026.pdf": "CPI/21/2026",
+        "22.-ASSISTENTE-DE-DIAGNOSTICO-E-TERAPEUTICA-E-SAUDE-PUBLICA-TDTSP-1-CPI-22-2026.pdf": "CPI/22/2026",
+        "3.-ENFERMEIRO-GERAL-JUNIOR-B1-CPI-3-2026.pdf": "CPI/3/2026",
+        "4.-ASSISTENTE-DE-ENFERMEIRO-1-CPI-4-2026.pdf": "CPI/4/2026",
+        "5.-PARTEIRA-GERAL-JUNIOR-A1-CPI-5-2026.pdf": "CPI/5/2026",
+        "6.-PARTEIRA-GERAL-JUNIOR-B1-CPI-6-2026.pdf": "CPI/6/2026",
+        "7.-TEKNIKU-RADIOLOGISTA-TDTSP-GERAL-JUNIOR-A1-CPI-7-2026.pdf": "CPI/7/2026",
+        "8.-TEKNIKU-ANALISTA-LABORATORIO-TDTSP-GERAL-JUNIOR-A1-CPI-8-2026.pdf": "CPI/8/2026",
+        "9.-TEKNIKU-ANALISTA-BANCO-DE-SANGUE-TDTSP-GERAL-JUNIOR-A1-CPI-9-2026.pdf": "CPI/9/2026"
+      }
+    }
+  ],
+  "decisions": {
+    "dir": "0214ce09-result_Accpeted_rejected",
+    "_comment": "Published admitted (LIU) and excluded (LA-LIU) lists. File name -> vacancy code. Only COUNTS are kept; names and ID numbers are never stored.",
+    "files": {
+      "23-LIU.pdf": [
+        "CPI/23/2026",
+        "admitted"
+      ],
+      "23-LA-LIU.pdf": [
+        "CPI/23/2026",
+        "excluded"
+      ],
+      "24-LIU.pdf": [
+        "CPI/24/2026",
+        "admitted"
+      ],
+      "24-LA-LIU.pdf": [
+        "CPI/24/2026",
+        "excluded"
+      ],
+      "25-LIU.pdf": [
+        "CPI/25/2026",
+        "admitted"
+      ],
+      "25-LA-LIU.pdf": [
+        "CPI/25/2026",
+        "excluded"
+      ],
+      "26-LIU.pdf": [
+        "CPI/26/2026",
+        "admitted"
+      ],
+      "26-LA-LIU.pdf": [
+        "CPI/26/2026",
+        "excluded"
+      ],
+      "27-LIU.pdf": [
+        "CPI/27/2026",
+        "admitted"
+      ],
+      "27-LA-LIU.pdf": [
+        "CPI/27/2026",
+        "excluded"
+      ],
+      "AAP-7-2026-la-liu.pdf": [
+        "AAP/7/2026",
+        "excluded"
+      ],
+      "AAP-8-2026-la-liu.pdf": [
+        "AAP/8/2026",
+        "excluded"
+      ],
+      "AAP-9-2026-la-liu.pdf": [
+        "AAP/9/2026",
+        "excluded"
+      ],
+      "AAP-10-2026-la-liu.pdf": [
+        "AAP/10/2026",
+        "excluded"
+      ]
+    }
+  }
+}

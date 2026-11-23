@@ -1,0 +1,1576 @@
+{
+  "taxonomy_version": "1.0.0",
+  "lists": [
+    {
+      "source_file": "23-LIU.pdf",
+      "vacancy": "CPI/23/2026",
+      "institution": "igt",
+      "kind": "admitted",
+      "pages": 2,
+      "rows_detected": 0,
+      "max_row_number_visible_in_ocr": null,
+      "status": "no_rows_detected_in_ocr"
+    },
+    {
+      "source_file": "23-LA-LIU.pdf",
+      "vacancy": "CPI/23/2026",
+      "institution": "igt",
+      "kind": "excluded",
+      "pages": 2,
+      "rows_detected": 3,
+      "max_row_number_visible_in_ocr": null,
+      "status": "rows_detected"
+    },
+    {
+      "source_file": "24-LIU.pdf",
+      "vacancy": "CPI/24/2026",
+      "institution": "igt",
+      "kind": "admitted",
+      "pages": 1,
+      "rows_detected": 6,
+      "max_row_number_visible_in_ocr": null,
+      "status": "rows_detected"
+    },
+    {
+      "source_file": "24-LA-LIU.pdf",
+      "vacancy": "CPI/24/2026",
+      "institution": "igt",
+      "kind": "excluded",
+      "pages": 1,
+      "rows_detected": 9,
+      "max_row_number_visible_in_ocr": null,
+      "status": "rows_detected"
+    },
+    {
+      "source_file": "25-LIU.pdf",
+      "vacancy": "CPI/25/2026",
+      "institution": "igt",
+      "kind": "admitted",
+      "pages": 2,
+      "rows_detected": 23,
+      "max_row_number_visible_in_ocr": 67,
+      "status": "rows_detected",
+      "plausibility": "rows_detected_below_visible_numbering"
+    },
+    {
+      "source_file": "25-LA-LIU.pdf",
+      "vacancy": "CPI/25/2026",
+      "institution": "igt",
+      "kind": "excluded",
+      "pages": 2,
+      "rows_detected": 3,
+      "max_row_number_visible_in_ocr": 2,
+      "status": "rows_detected",
+      "plausibility": "rows_detected_exceed_visible_numbering"
+    },
+    {
+      "source_file": "26-LIU.pdf",
+      "vacancy": "CPI/26/2026",
+      "institution": "igt",
+      "kind": "admitted",
+      "pages": 2,
+      "rows_detected": 20,
+      "max_row_number_visible_in_ocr": 2,
+      "status": "rows_detected",
+      "plausibility": "rows_detected_exceed_visible_numbering"
+    },
+    {
+      "source_file": "26-LA-LIU.pdf",
+      "vacancy": "CPI/26/2026",
+      "institution": "igt",
+      "kind": "excluded",
+      "pages": 2,
+      "rows_detected": 1,
+      "max_row_number_visible_in_ocr": 12,
+      "status": "rows_detected",
+      "plausibility": "rows_detected_below_visible_numbering"
+    },
+    {
+      "source_file": "27-LIU.pdf",
+      "vacancy": "CPI/27/2026",
+      "institution": "igt",
+      "kind": "admitted",
+      "pages": 2,
+      "rows_detected": 15,
+      "max_row_number_visible_in_ocr": 19,
+      "status": "rows_detected",
+      "plausibility": "rows_detected_below_visible_numbering"
+    },
+    {
+      "source_file": "27-LA-LIU.pdf",
+      "vacancy": "CPI/27/2026",
+      "institution": "igt",
+      "kind": "excluded",
+      "pages": 2,
+      "rows_detected": 3,
+      "max_row_number_visible_in_ocr": null,
+      "status": "rows_detected"
+    },
+    {
+      "source_file": "AAP-7-2026-la-liu.pdf",
+      "vacancy": "AAP/7/2026",
+      "institution": "gp",
+      "kind": "excluded",
+      "pages": 3,
+      "rows_detected": 66,
+      "max_row_number_visible_in_ocr": 47,
+      "status": "rows_detected",
+      "plausibility": "rows_detected_exceed_visible_numbering"
+    },
+    {
+      "source_file": "AAP-8-2026-la-liu.pdf",
+      "vacancy": "AAP/8/2026",
+      "institution": "gp",
+      "kind": "excluded",
+      "pages": 9,
+      "rows_detected": 242,
+      "max_row_number_visible_in_ocr": 230,
+      "status": "rows_detected"
+    },
+    {
+      "source_file": "AAP-9-2026-la-liu.pdf",
+      "vacancy": "AAP/9/2026",
+      "institution": "gp",
+      "kind": "excluded",
+      "pages": 2,
+      "rows_detected": 15,
+      "max_row_number_visible_in_ocr": 7,
+      "status": "rows_detected",
+      "plausibility": "rows_detected_exceed_visible_numbering"
+    },
+    {
+      "source_file": "AAP-10-2026-la-liu.pdf",
+      "vacancy": "AAP/10/2026",
+      "institution": "gp",
+      "kind": "excluded",
+      "pages": 4,
+      "rows_detected": 70,
+      "max_row_number_visible_in_ocr": 29,
+      "status": "rows_detected",
+      "plausibility": "rows_detected_exceed_visible_numbering"
+    }
+  ],
+  "institution_stats": {
+    "igt": {
+      "admitted_rows": 64,
+      "excluded_rows": 19,
+      "excluded_classified_rows": 16,
+      "excluded_unparsed_rows": 3,
+      "classified_fraction": {
+        "k": 16,
+        "n": 19,
+        "pct": 84.2,
+        "wilson95": [
+          62.4,
+          94.5
+        ]
+      },
+      "reason_assignments": 17,
+      "reasons_by_category": {
+        "application_letter_defective": 1,
+        "cv_missing_or_incomplete": 1,
+        "cv_not_signed": 1,
+        "experience_below_minimum": 8,
+        "experience_none": 3,
+        "experience_not_relevant": 3
+      },
+      "reasons_by_class": {
+        "objective_rule": 8,
+        "document_verification": 6,
+        "professional_judgment": 3
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 8,
+          "n": 16,
+          "pct": 50.0,
+          "wilson95": [
+            28.0,
+            72.0
+          ]
+        },
+        "document_verification": {
+          "k": 6,
+          "n": 16,
+          "pct": 37.5,
+          "wilson95": [
+            18.5,
+            61.4
+          ]
+        },
+        "professional_judgment": {
+          "k": 3,
+          "n": 16,
+          "pct": 18.8,
+          "wilson95": [
+            6.6,
+            43.0
+          ]
+        }
+      },
+      "rows_with_reason_category": {
+        "application_letter_defective": {
+          "k": 1,
+          "n": 16,
+          "pct": 6.2,
+          "wilson95": [
+            1.1,
+            28.3
+          ]
+        },
+        "cv_missing_or_incomplete": {
+          "k": 1,
+          "n": 16,
+          "pct": 6.2,
+          "wilson95": [
+            1.1,
+            28.3
+          ]
+        },
+        "cv_not_signed": {
+          "k": 1,
+          "n": 16,
+          "pct": 6.2,
+          "wilson95": [
+            1.1,
+            28.3
+          ]
+        },
+        "experience_below_minimum": {
+          "k": 8,
+          "n": 16,
+          "pct": 50.0,
+          "wilson95": [
+            28.0,
+            72.0
+          ]
+        },
+        "experience_none": {
+          "k": 3,
+          "n": 16,
+          "pct": 18.8,
+          "wilson95": [
+            6.6,
+            43.0
+          ]
+        },
+        "experience_not_relevant": {
+          "k": 3,
+          "n": 16,
+          "pct": 18.8,
+          "wilson95": [
+            6.6,
+            43.0
+          ]
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 15,
+        "n": 19,
+        "pct": 78.9,
+        "wilson95": [
+          56.7,
+          91.5
+        ]
+      },
+      "rows_needs_review": {
+        "k": 4,
+        "n": 19,
+        "pct": 21.1,
+        "wilson95": [
+          8.5,
+          43.3
+        ]
+      },
+      "review_reasons": {
+        "reason_not_recognised": 3,
+        "requirement_not_found_in_pack_or_notice": 1
+      },
+      "anchor_basis": {
+        "reason_phrase": 10,
+        "date": 73
+      },
+      "excluded_share_of_listed_rows": {
+        "k": 19,
+        "n": 83,
+        "pct": 22.9,
+        "wilson95": [
+          15.2,
+          33.0
+        ],
+        "indicative_only": true
+      },
+      "decisions_available": true,
+      "lists_total": 10,
+      "lists_unreadable_in_ocr": 1,
+      "kinds_provided": [
+        "admitted",
+        "excluded"
+      ],
+      "label": "the General Labour Inspectorate (IGT), Timor-Leste",
+      "pack": "igt_2026_vacancy_rules.json",
+      "notices_registered": 5,
+      "notices_readable": 5,
+      "vacancies_in_pack": 5,
+      "decision_lists": 10
+    },
+    "pdh": {
+      "decisions_available": false,
+      "note": "no readable admitted/excluded list for this institution in the provided data",
+      "label": "the Provedoria for Human Rights and Justice (PDHJ), Timor-Leste",
+      "pack": "pdh_2026_vacancy_rules.json",
+      "notices_registered": 5,
+      "notices_readable": 5,
+      "vacancies_in_pack": 5,
+      "decision_lists": 0
+    },
+    "gp": {
+      "admitted_rows": 0,
+      "excluded_rows": 393,
+      "excluded_classified_rows": 322,
+      "excluded_unparsed_rows": 71,
+      "classified_fraction": {
+        "k": 322,
+        "n": 393,
+        "pct": 81.9,
+        "wilson95": [
+          77.8,
+          85.4
+        ]
+      },
+      "reason_assignments": 358,
+      "reasons_by_category": {
+        "age_over_limit": 33,
+        "application_letter_defective": 86,
+        "cv_missing_or_incomplete": 17,
+        "cv_not_signed": 137,
+        "diploma_missing_or_incomplete": 14,
+        "diploma_not_legalised": 54,
+        "identity_document_missing": 6,
+        "voter_card_missing": 11
+      },
+      "reasons_by_class": {
+        "objective_rule": 33,
+        "document_verification": 325,
+        "professional_judgment": 0
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 33,
+          "n": 322,
+          "pct": 10.2,
+          "wilson95": [
+            7.4,
+            14.0
+          ]
+        },
+        "document_verification": {
+          "k": 292,
+          "n": 322,
+          "pct": 90.7,
+          "wilson95": [
+            87.0,
+            93.4
+          ]
+        },
+        "professional_judgment": {
+          "k": 0,
+          "n": 322,
+          "pct": 0.0,
+          "wilson95": [
+            0.0,
+            1.2
+          ]
+        }
+      },
+      "rows_with_reason_category": {
+        "age_over_limit": {
+          "k": 33,
+          "n": 322,
+          "pct": 10.2,
+          "wilson95": [
+            7.4,
+            14.0
+          ]
+        },
+        "application_letter_defective": {
+          "k": 86,
+          "n": 322,
+          "pct": 26.7,
+          "wilson95": [
+            22.2,
+            31.8
+          ]
+        },
+        "cv_missing_or_incomplete": {
+          "k": 17,
+          "n": 322,
+          "pct": 5.3,
+          "wilson95": [
+            3.3,
+            8.3
+          ]
+        },
+        "cv_not_signed": {
+          "k": 137,
+          "n": 322,
+          "pct": 42.5,
+          "wilson95": [
+            37.3,
+            48.0
+          ]
+        },
+        "diploma_missing_or_incomplete": {
+          "k": 14,
+          "n": 322,
+          "pct": 4.3,
+          "wilson95": [
+            2.6,
+            7.2
+          ]
+        },
+        "diploma_not_legalised": {
+          "k": 54,
+          "n": 322,
+          "pct": 16.8,
+          "wilson95": [
+            13.1,
+            21.2
+          ]
+        },
+        "identity_document_missing": {
+          "k": 6,
+          "n": 322,
+          "pct": 1.9,
+          "wilson95": [
+            0.9,
+            4.0
+          ]
+        },
+        "voter_card_missing": {
+          "k": 11,
+          "n": 322,
+          "pct": 3.4,
+          "wilson95": [
+            1.9,
+            6.0
+          ]
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 304,
+        "n": 393,
+        "pct": 77.4,
+        "wilson95": [
+          73.0,
+          81.2
+        ]
+      },
+      "rows_needs_review": {
+        "k": 89,
+        "n": 393,
+        "pct": 22.6,
+        "wilson95": [
+          18.8,
+          27.0
+        ]
+      },
+      "review_reasons": {
+        "no_reason_text_in_ocr": 20,
+        "reason_not_recognised": 51,
+        "requirement_not_found_in_pack_or_notice": 11,
+        "stated_value_not_readable": 7
+      },
+      "anchor_basis": {
+        "date": 303,
+        "reason_phrase": 90
+      },
+      "decisions_available": true,
+      "lists_total": 4,
+      "lists_unreadable_in_ocr": 0,
+      "kinds_provided": [
+        "excluded"
+      ],
+      "label": "the Prison Guard service (Guarda Prisional), Ministry of Justice, Timor-Leste",
+      "pack": "gp_2026_vacancy_rules.json",
+      "notices_registered": 4,
+      "notices_readable": 4,
+      "vacancies_in_pack": 4,
+      "decision_lists": 4
+    },
+    "hngv": {
+      "decisions_available": false,
+      "note": "no readable admitted/excluded list for this institution in the provided data",
+      "label": "HNGV (Hospital Nacional Guido Valadares), Ministry of Health, Timor-Leste",
+      "pack": "hngv_2026_vacancy_rules.json",
+      "notices_registered": 22,
+      "notices_readable": 0,
+      "vacancies_in_pack": 10,
+      "decision_lists": 0
+    }
+  },
+  "vacancy_stats": {
+    "AAP/10/2026": {
+      "admitted_rows": null,
+      "excluded_rows": 70,
+      "excluded_classified_rows": 52,
+      "excluded_unparsed_rows": 18,
+      "classified_fraction": {
+        "k": 52,
+        "n": 70,
+        "pct": 74.3,
+        "wilson95": [
+          63.0,
+          83.1
+        ]
+      },
+      "reason_assignments": 56,
+      "reasons_by_category": {
+        "age_over_limit": 9,
+        "application_letter_defective": 5,
+        "cv_missing_or_incomplete": 2,
+        "cv_not_signed": 27,
+        "diploma_missing_or_incomplete": 3,
+        "diploma_not_legalised": 5,
+        "identity_document_missing": 1,
+        "voter_card_missing": 4
+      },
+      "reasons_by_class": {
+        "objective_rule": 9,
+        "document_verification": 47,
+        "professional_judgment": 0
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 9,
+          "n": 52,
+          "pct": 17.3,
+          "wilson95": [
+            9.4,
+            29.7
+          ]
+        },
+        "document_verification": {
+          "k": 44,
+          "n": 52,
+          "pct": 84.6,
+          "wilson95": [
+            72.5,
+            92.0
+          ]
+        },
+        "professional_judgment": {
+          "k": 0,
+          "n": 52,
+          "pct": 0.0,
+          "wilson95": [
+            0.0,
+            6.9
+          ]
+        }
+      },
+      "rows_with_reason_category": {
+        "age_over_limit": {
+          "k": 9,
+          "n": 52,
+          "pct": 17.3,
+          "wilson95": [
+            9.4,
+            29.7
+          ]
+        },
+        "application_letter_defective": {
+          "k": 5,
+          "n": 52,
+          "pct": 9.6,
+          "wilson95": [
+            4.2,
+            20.6
+          ]
+        },
+        "cv_missing_or_incomplete": {
+          "k": 2,
+          "n": 52,
+          "pct": 3.8,
+          "wilson95": [
+            1.1,
+            13.0
+          ]
+        },
+        "cv_not_signed": {
+          "k": 27,
+          "n": 52,
+          "pct": 51.9,
+          "wilson95": [
+            38.7,
+            64.9
+          ]
+        },
+        "diploma_missing_or_incomplete": {
+          "k": 3,
+          "n": 52,
+          "pct": 5.8,
+          "wilson95": [
+            2.0,
+            15.6
+          ]
+        },
+        "diploma_not_legalised": {
+          "k": 5,
+          "n": 52,
+          "pct": 9.6,
+          "wilson95": [
+            4.2,
+            20.6
+          ]
+        },
+        "identity_document_missing": {
+          "k": 1,
+          "n": 52,
+          "pct": 1.9,
+          "wilson95": [
+            0.3,
+            10.1
+          ]
+        },
+        "voter_card_missing": {
+          "k": 4,
+          "n": 52,
+          "pct": 7.7,
+          "wilson95": [
+            3.0,
+            18.2
+          ]
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 47,
+        "n": 70,
+        "pct": 67.1,
+        "wilson95": [
+          55.5,
+          77.0
+        ]
+      },
+      "rows_needs_review": {
+        "k": 23,
+        "n": 70,
+        "pct": 32.9,
+        "wilson95": [
+          23.0,
+          44.5
+        ]
+      },
+      "review_reasons": {
+        "no_reason_text_in_ocr": 3,
+        "reason_not_recognised": 15,
+        "requirement_not_found_in_pack_or_notice": 4,
+        "stated_value_not_readable": 1
+      },
+      "anchor_basis": {
+        "date": 35,
+        "reason_phrase": 35
+      },
+      "admitted_status": "no_list_provided",
+      "excluded_status": "rows_detected",
+      "institution": "gp"
+    },
+    "AAP/7/2026": {
+      "admitted_rows": null,
+      "excluded_rows": 66,
+      "excluded_classified_rows": 55,
+      "excluded_unparsed_rows": 11,
+      "classified_fraction": {
+        "k": 55,
+        "n": 66,
+        "pct": 83.3,
+        "wilson95": [
+          72.6,
+          90.4
+        ]
+      },
+      "reason_assignments": 64,
+      "reasons_by_category": {
+        "age_over_limit": 1,
+        "application_letter_defective": 19,
+        "cv_missing_or_incomplete": 2,
+        "cv_not_signed": 22,
+        "diploma_missing_or_incomplete": 3,
+        "diploma_not_legalised": 11,
+        "identity_document_missing": 4,
+        "voter_card_missing": 2
+      },
+      "reasons_by_class": {
+        "objective_rule": 1,
+        "document_verification": 63,
+        "professional_judgment": 0
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 1,
+          "n": 55,
+          "pct": 1.8,
+          "wilson95": [
+            0.3,
+            9.6
+          ]
+        },
+        "document_verification": {
+          "k": 54,
+          "n": 55,
+          "pct": 98.2,
+          "wilson95": [
+            90.4,
+            99.7
+          ]
+        },
+        "professional_judgment": {
+          "k": 0,
+          "n": 55,
+          "pct": 0.0,
+          "wilson95": [
+            0.0,
+            6.5
+          ]
+        }
+      },
+      "rows_with_reason_category": {
+        "age_over_limit": {
+          "k": 1,
+          "n": 55,
+          "pct": 1.8,
+          "wilson95": [
+            0.3,
+            9.6
+          ]
+        },
+        "application_letter_defective": {
+          "k": 19,
+          "n": 55,
+          "pct": 34.5,
+          "wilson95": [
+            23.4,
+            47.7
+          ]
+        },
+        "cv_missing_or_incomplete": {
+          "k": 2,
+          "n": 55,
+          "pct": 3.6,
+          "wilson95": [
+            1.0,
+            12.3
+          ]
+        },
+        "cv_not_signed": {
+          "k": 22,
+          "n": 55,
+          "pct": 40.0,
+          "wilson95": [
+            28.1,
+            53.2
+          ]
+        },
+        "diploma_missing_or_incomplete": {
+          "k": 3,
+          "n": 55,
+          "pct": 5.5,
+          "wilson95": [
+            1.9,
+            14.9
+          ]
+        },
+        "diploma_not_legalised": {
+          "k": 11,
+          "n": 55,
+          "pct": 20.0,
+          "wilson95": [
+            11.6,
+            32.4
+          ]
+        },
+        "identity_document_missing": {
+          "k": 4,
+          "n": 55,
+          "pct": 7.3,
+          "wilson95": [
+            2.9,
+            17.3
+          ]
+        },
+        "voter_card_missing": {
+          "k": 2,
+          "n": 55,
+          "pct": 3.6,
+          "wilson95": [
+            1.0,
+            12.3
+          ]
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 53,
+        "n": 66,
+        "pct": 80.3,
+        "wilson95": [
+          69.2,
+          88.1
+        ]
+      },
+      "rows_needs_review": {
+        "k": 13,
+        "n": 66,
+        "pct": 19.7,
+        "wilson95": [
+          11.9,
+          30.8
+        ]
+      },
+      "review_reasons": {
+        "no_reason_text_in_ocr": 5,
+        "reason_not_recognised": 6,
+        "requirement_not_found_in_pack_or_notice": 2
+      },
+      "anchor_basis": {
+        "date": 49,
+        "reason_phrase": 17
+      },
+      "admitted_status": "no_list_provided",
+      "excluded_status": "rows_detected",
+      "institution": "gp"
+    },
+    "AAP/8/2026": {
+      "admitted_rows": null,
+      "excluded_rows": 242,
+      "excluded_classified_rows": 204,
+      "excluded_unparsed_rows": 38,
+      "classified_fraction": {
+        "k": 204,
+        "n": 242,
+        "pct": 84.3,
+        "wilson95": [
+          79.2,
+          88.3
+        ]
+      },
+      "reason_assignments": 226,
+      "reasons_by_category": {
+        "age_over_limit": 21,
+        "application_letter_defective": 62,
+        "cv_missing_or_incomplete": 12,
+        "cv_not_signed": 84,
+        "diploma_missing_or_incomplete": 7,
+        "diploma_not_legalised": 37,
+        "identity_document_missing": 1,
+        "voter_card_missing": 2
+      },
+      "reasons_by_class": {
+        "objective_rule": 21,
+        "document_verification": 205,
+        "professional_judgment": 0
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 21,
+          "n": 204,
+          "pct": 10.3,
+          "wilson95": [
+            6.8,
+            15.2
+          ]
+        },
+        "document_verification": {
+          "k": 185,
+          "n": 204,
+          "pct": 90.7,
+          "wilson95": [
+            85.9,
+            94.0
+          ]
+        },
+        "professional_judgment": {
+          "k": 0,
+          "n": 204,
+          "pct": 0.0,
+          "wilson95": [
+            0.0,
+            1.8
+          ]
+        }
+      },
+      "rows_with_reason_category": {
+        "age_over_limit": {
+          "k": 21,
+          "n": 204,
+          "pct": 10.3,
+          "wilson95": [
+            6.8,
+            15.2
+          ]
+        },
+        "application_letter_defective": {
+          "k": 62,
+          "n": 204,
+          "pct": 30.4,
+          "wilson95": [
+            24.5,
+            37.0
+          ]
+        },
+        "cv_missing_or_incomplete": {
+          "k": 12,
+          "n": 204,
+          "pct": 5.9,
+          "wilson95": [
+            3.4,
+            10.0
+          ]
+        },
+        "cv_not_signed": {
+          "k": 84,
+          "n": 204,
+          "pct": 41.2,
+          "wilson95": [
+            34.6,
+            48.0
+          ]
+        },
+        "diploma_missing_or_incomplete": {
+          "k": 7,
+          "n": 204,
+          "pct": 3.4,
+          "wilson95": [
+            1.7,
+            6.9
+          ]
+        },
+        "diploma_not_legalised": {
+          "k": 37,
+          "n": 204,
+          "pct": 18.1,
+          "wilson95": [
+            13.5,
+            24.0
+          ]
+        },
+        "identity_document_missing": {
+          "k": 1,
+          "n": 204,
+          "pct": 0.5,
+          "wilson95": [
+            0.1,
+            2.7
+          ]
+        },
+        "voter_card_missing": {
+          "k": 2,
+          "n": 204,
+          "pct": 1.0,
+          "wilson95": [
+            0.3,
+            3.5
+          ]
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 196,
+        "n": 242,
+        "pct": 81.0,
+        "wilson95": [
+          75.6,
+          85.4
+        ]
+      },
+      "rows_needs_review": {
+        "k": 46,
+        "n": 242,
+        "pct": 19.0,
+        "wilson95": [
+          14.6,
+          24.4
+        ]
+      },
+      "review_reasons": {
+        "no_reason_text_in_ocr": 11,
+        "reason_not_recognised": 27,
+        "requirement_not_found_in_pack_or_notice": 2,
+        "stated_value_not_readable": 6
+      },
+      "anchor_basis": {
+        "reason_phrase": 33,
+        "date": 209
+      },
+      "admitted_status": "no_list_provided",
+      "excluded_status": "rows_detected",
+      "institution": "gp"
+    },
+    "AAP/9/2026": {
+      "admitted_rows": null,
+      "excluded_rows": 15,
+      "excluded_classified_rows": 11,
+      "excluded_unparsed_rows": 4,
+      "classified_fraction": {
+        "k": 11,
+        "n": 15,
+        "pct": 73.3,
+        "wilson95": [
+          48.0,
+          89.1
+        ]
+      },
+      "reason_assignments": 12,
+      "reasons_by_category": {
+        "age_over_limit": 2,
+        "cv_missing_or_incomplete": 1,
+        "cv_not_signed": 4,
+        "diploma_missing_or_incomplete": 1,
+        "diploma_not_legalised": 1,
+        "voter_card_missing": 3
+      },
+      "reasons_by_class": {
+        "objective_rule": 2,
+        "document_verification": 10,
+        "professional_judgment": 0
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 2,
+          "n": 11,
+          "pct": 18.2,
+          "wilson95": [
+            5.1,
+            47.7
+          ]
+        },
+        "document_verification": {
+          "k": 9,
+          "n": 11,
+          "pct": 81.8,
+          "wilson95": [
+            52.3,
+            94.9
+          ]
+        },
+        "professional_judgment": {
+          "k": 0,
+          "n": 11,
+          "pct": 0.0,
+          "wilson95": [
+            0.0,
+            25.9
+          ]
+        }
+      },
+      "rows_with_reason_category": {
+        "age_over_limit": {
+          "k": 2,
+          "n": 11,
+          "pct": 18.2,
+          "wilson95": [
+            5.1,
+            47.7
+          ]
+        },
+        "cv_missing_or_incomplete": {
+          "k": 1,
+          "n": 11,
+          "pct": 9.1,
+          "wilson95": [
+            1.6,
+            37.7
+          ]
+        },
+        "cv_not_signed": {
+          "k": 4,
+          "n": 11,
+          "pct": 36.4,
+          "wilson95": [
+            15.2,
+            64.6
+          ]
+        },
+        "diploma_missing_or_incomplete": {
+          "k": 1,
+          "n": 11,
+          "pct": 9.1,
+          "wilson95": [
+            1.6,
+            37.7
+          ]
+        },
+        "diploma_not_legalised": {
+          "k": 1,
+          "n": 11,
+          "pct": 9.1,
+          "wilson95": [
+            1.6,
+            37.7
+          ]
+        },
+        "voter_card_missing": {
+          "k": 3,
+          "n": 11,
+          "pct": 27.3,
+          "wilson95": [
+            9.7,
+            56.6
+          ]
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 8,
+        "n": 15,
+        "pct": 53.3,
+        "wilson95": [
+          30.1,
+          75.2
+        ]
+      },
+      "rows_needs_review": {
+        "k": 7,
+        "n": 15,
+        "pct": 46.7,
+        "wilson95": [
+          24.8,
+          69.9
+        ]
+      },
+      "review_reasons": {
+        "no_reason_text_in_ocr": 1,
+        "reason_not_recognised": 3,
+        "requirement_not_found_in_pack_or_notice": 3
+      },
+      "anchor_basis": {
+        "date": 10,
+        "reason_phrase": 5
+      },
+      "admitted_status": "no_list_provided",
+      "excluded_status": "rows_detected",
+      "institution": "gp"
+    },
+    "CPI/23/2026": {
+      "admitted_rows": null,
+      "excluded_rows": 3,
+      "excluded_classified_rows": 3,
+      "excluded_unparsed_rows": 0,
+      "classified_fraction": {
+        "k": 3,
+        "n": 3,
+        "pct": 100.0,
+        "wilson95": null
+      },
+      "reason_assignments": 4,
+      "reasons_by_category": {
+        "experience_below_minimum": 1,
+        "experience_none": 1,
+        "experience_not_relevant": 2
+      },
+      "reasons_by_class": {
+        "objective_rule": 1,
+        "document_verification": 1,
+        "professional_judgment": 2
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 1,
+          "n": 3,
+          "pct": 33.3,
+          "wilson95": null
+        },
+        "document_verification": {
+          "k": 1,
+          "n": 3,
+          "pct": 33.3,
+          "wilson95": null
+        },
+        "professional_judgment": {
+          "k": 2,
+          "n": 3,
+          "pct": 66.7,
+          "wilson95": null
+        }
+      },
+      "rows_with_reason_category": {
+        "experience_below_minimum": {
+          "k": 1,
+          "n": 3,
+          "pct": 33.3,
+          "wilson95": null
+        },
+        "experience_none": {
+          "k": 1,
+          "n": 3,
+          "pct": 33.3,
+          "wilson95": null
+        },
+        "experience_not_relevant": {
+          "k": 2,
+          "n": 3,
+          "pct": 66.7,
+          "wilson95": null
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 3,
+        "n": 3,
+        "pct": 100.0,
+        "wilson95": null
+      },
+      "rows_needs_review": {
+        "k": 0,
+        "n": 3,
+        "pct": 0.0,
+        "wilson95": null
+      },
+      "review_reasons": {},
+      "anchor_basis": {
+        "reason_phrase": 3
+      },
+      "admitted_status": "no_rows_detected_in_ocr",
+      "excluded_status": "rows_detected",
+      "institution": "igt"
+    },
+    "CPI/24/2026": {
+      "admitted_rows": 6,
+      "excluded_rows": 9,
+      "excluded_classified_rows": 9,
+      "excluded_unparsed_rows": 0,
+      "classified_fraction": {
+        "k": 9,
+        "n": 9,
+        "pct": 100.0,
+        "wilson95": null
+      },
+      "reason_assignments": 9,
+      "reasons_by_category": {
+        "application_letter_defective": 1,
+        "cv_missing_or_incomplete": 1,
+        "experience_below_minimum": 5,
+        "experience_none": 2
+      },
+      "reasons_by_class": {
+        "objective_rule": 5,
+        "document_verification": 4,
+        "professional_judgment": 0
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 5,
+          "n": 9,
+          "pct": 55.6,
+          "wilson95": null
+        },
+        "document_verification": {
+          "k": 4,
+          "n": 9,
+          "pct": 44.4,
+          "wilson95": null
+        },
+        "professional_judgment": {
+          "k": 0,
+          "n": 9,
+          "pct": 0.0,
+          "wilson95": null
+        }
+      },
+      "rows_with_reason_category": {
+        "application_letter_defective": {
+          "k": 1,
+          "n": 9,
+          "pct": 11.1,
+          "wilson95": null
+        },
+        "cv_missing_or_incomplete": {
+          "k": 1,
+          "n": 9,
+          "pct": 11.1,
+          "wilson95": null
+        },
+        "experience_below_minimum": {
+          "k": 5,
+          "n": 9,
+          "pct": 55.6,
+          "wilson95": null
+        },
+        "experience_none": {
+          "k": 2,
+          "n": 9,
+          "pct": 22.2,
+          "wilson95": null
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 8,
+        "n": 9,
+        "pct": 88.9,
+        "wilson95": null
+      },
+      "rows_needs_review": {
+        "k": 1,
+        "n": 9,
+        "pct": 11.1,
+        "wilson95": null
+      },
+      "review_reasons": {
+        "requirement_not_found_in_pack_or_notice": 1
+      },
+      "anchor_basis": {
+        "date": 14,
+        "reason_phrase": 1
+      },
+      "excluded_share_of_listed_rows": {
+        "k": 9,
+        "n": 15,
+        "pct": 60.0,
+        "wilson95": [
+          35.7,
+          80.2
+        ],
+        "indicative_only": true
+      },
+      "admitted_status": "rows_detected",
+      "excluded_status": "rows_detected",
+      "institution": "igt"
+    },
+    "CPI/25/2026": {
+      "admitted_rows": 23,
+      "excluded_rows": 3,
+      "excluded_classified_rows": 2,
+      "excluded_unparsed_rows": 1,
+      "classified_fraction": {
+        "k": 2,
+        "n": 3,
+        "pct": 66.7,
+        "wilson95": null
+      },
+      "reason_assignments": 2,
+      "reasons_by_category": {
+        "cv_not_signed": 1,
+        "experience_not_relevant": 1
+      },
+      "reasons_by_class": {
+        "objective_rule": 0,
+        "document_verification": 1,
+        "professional_judgment": 1
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 0,
+          "n": 2,
+          "pct": 0.0,
+          "wilson95": null
+        },
+        "document_verification": {
+          "k": 1,
+          "n": 2,
+          "pct": 50.0,
+          "wilson95": null
+        },
+        "professional_judgment": {
+          "k": 1,
+          "n": 2,
+          "pct": 50.0,
+          "wilson95": null
+        }
+      },
+      "rows_with_reason_category": {
+        "cv_not_signed": {
+          "k": 1,
+          "n": 2,
+          "pct": 50.0,
+          "wilson95": null
+        },
+        "experience_not_relevant": {
+          "k": 1,
+          "n": 2,
+          "pct": 50.0,
+          "wilson95": null
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 2,
+        "n": 3,
+        "pct": 66.7,
+        "wilson95": null
+      },
+      "rows_needs_review": {
+        "k": 1,
+        "n": 3,
+        "pct": 33.3,
+        "wilson95": null
+      },
+      "review_reasons": {
+        "reason_not_recognised": 1
+      },
+      "anchor_basis": {
+        "date": 23,
+        "reason_phrase": 3
+      },
+      "excluded_share_of_listed_rows": {
+        "k": 3,
+        "n": 26,
+        "pct": 11.5,
+        "wilson95": [
+          4.0,
+          29.0
+        ],
+        "indicative_only": true
+      },
+      "admitted_status": "rows_detected",
+      "excluded_status": "rows_detected",
+      "institution": "igt"
+    },
+    "CPI/26/2026": {
+      "admitted_rows": 20,
+      "excluded_rows": 1,
+      "excluded_classified_rows": 0,
+      "excluded_unparsed_rows": 1,
+      "classified_fraction": {
+        "k": 0,
+        "n": 1,
+        "pct": 0.0,
+        "wilson95": null
+      },
+      "reason_assignments": 0,
+      "reasons_by_category": {},
+      "reasons_by_class": {
+        "objective_rule": 0,
+        "document_verification": 0,
+        "professional_judgment": 0
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 0,
+          "n": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "document_verification": {
+          "k": 0,
+          "n": 0,
+          "pct": null,
+          "wilson95": null
+        },
+        "professional_judgment": {
+          "k": 0,
+          "n": 0,
+          "pct": null,
+          "wilson95": null
+        }
+      },
+      "rows_with_reason_category": {},
+      "rows_consistent_with_requirement": {
+        "k": 0,
+        "n": 1,
+        "pct": 0.0,
+        "wilson95": null
+      },
+      "rows_needs_review": {
+        "k": 1,
+        "n": 1,
+        "pct": 100.0,
+        "wilson95": null
+      },
+      "review_reasons": {
+        "reason_not_recognised": 1
+      },
+      "anchor_basis": {
+        "date": 21
+      },
+      "excluded_share_of_listed_rows": {
+        "k": 1,
+        "n": 21,
+        "pct": 4.8,
+        "wilson95": [
+          0.8,
+          22.7
+        ],
+        "indicative_only": true
+      },
+      "admitted_status": "rows_detected",
+      "excluded_status": "rows_detected",
+      "institution": "igt"
+    },
+    "CPI/27/2026": {
+      "admitted_rows": 15,
+      "excluded_rows": 3,
+      "excluded_classified_rows": 2,
+      "excluded_unparsed_rows": 1,
+      "classified_fraction": {
+        "k": 2,
+        "n": 3,
+        "pct": 66.7,
+        "wilson95": null
+      },
+      "reason_assignments": 2,
+      "reasons_by_category": {
+        "experience_below_minimum": 2
+      },
+      "reasons_by_class": {
+        "objective_rule": 2,
+        "document_verification": 0,
+        "professional_judgment": 0
+      },
+      "rows_with_reason_in_class": {
+        "objective_rule": {
+          "k": 2,
+          "n": 2,
+          "pct": 100.0,
+          "wilson95": null
+        },
+        "document_verification": {
+          "k": 0,
+          "n": 2,
+          "pct": 0.0,
+          "wilson95": null
+        },
+        "professional_judgment": {
+          "k": 0,
+          "n": 2,
+          "pct": 0.0,
+          "wilson95": null
+        }
+      },
+      "rows_with_reason_category": {
+        "experience_below_minimum": {
+          "k": 2,
+          "n": 2,
+          "pct": 100.0,
+          "wilson95": null
+        }
+      },
+      "rows_consistent_with_requirement": {
+        "k": 2,
+        "n": 3,
+        "pct": 66.7,
+        "wilson95": null
+      },
+      "rows_needs_review": {
+        "k": 1,
+        "n": 3,
+        "pct": 33.3,
+        "wilson95": null
+      },
+      "review_reasons": {
+        "reason_not_recognised": 1
+      },
+      "anchor_basis": {
+        "date": 15,
+        "reason_phrase": 3
+      },
+      "excluded_share_of_listed_rows": {
+        "k": 3,
+        "n": 18,
+        "pct": 16.7,
+        "wilson95": [
+          5.8,
+          39.2
+        ],
+        "indicative_only": true
+      },
+      "admitted_status": "rows_detected",
+      "excluded_status": "rows_detected",
+      "institution": "igt"
+    }
+  }
+}
