@@ -1,0 +1,451 @@
+--- a/talent/models.py
++++ b/talent/models.py
+@@ -373,6 +373,41 @@
+         return f"Document for application {self.application_id}"
+ 
+ 
++class ApplicationCvFile(models.Model):
++    """
++    The CV PDF exactly as this application was submitted, kept so that
++    authorised reviewers can open it from the candidate page.
++
++    Separate from ApplicationDocument on purpose: that table is the
++    worker's queue payload and is deleted when the application is
++    finished (its presence also decides how the worker starts). This
++    copy lives as long as the application and is never read by the
++    worker. It is stored in the database because the web server's disk
++    (MEDIA_ROOT) is not permanent on Railway.
++    """
++
++    application = models.OneToOneField(
++        Application,
++        on_delete=models.CASCADE,
++        related_name="cv_copy"
++    )
++
++    pdf_bytes = models.BinaryField()
++
++    original_name = models.CharField(
++        max_length=255,
++        blank=True,
++        default=""
++    )
++
++    created_at = models.DateTimeField(
++        auto_now_add=True
++    )
++
++    def __str__(self):
++        return f"CV for application {self.application_id}"
++
++
+ class ApplicationSupportingDocument(models.Model):
+     """
+     An optional document uploaded together with the CV: the latest
+--- a/talent/views.py
++++ b/talent/views.py
+@@ -32,6 +32,7 @@
+     Candidate,
+     Application,
+     ApplicationDocument,
++    ApplicationCvFile,
+     HumanDecision
+ )
+ from . import statuses as S
+@@ -181,15 +182,49 @@
+         )
+ 
+ 
+-@login_required
+-def supporting_document_file(request, application_id, document_id):
++def _cv_available(application):
++    if ApplicationCvFile.objects.filter(application=application).exists():
++        return True
++    cv = application.candidate.cv_file
++    try:
++        return bool(cv and cv.storage.exists(cv.name))
++    except (OSError, ValueError):
++        return False
++
++
++def _pdf_response(data, name):
+     """
+-    Open one uploaded supporting document (PDF) in the browser.
++    Serve stored bytes to a reviewer: inline if it really is a PDF,
++    otherwise as a download (never rendered), private and not cached.
++    """
++
++    is_pdf = data[:5] == b"%PDF-"
++
++    response = HttpResponse(
++        data,
++        content_type="application/pdf" if is_pdf else "application/octet-stream"
++    )
++
++    # ASCII-only, no quotes or control characters in the header value.
++    safe_name = "".join(
++        c if (c.isascii() and c.isalnum()) or c in "._- " else "_"
++        for c in (name or "document.pdf")
++    )[:100] or "document.pdf"
++
++    response["Content-Disposition"] = (
++        f'{"inline" if is_pdf else "attachment"}; filename="{safe_name}"'
++    )
++    response["X-Content-Type-Options"] = "nosniff"
++    response["Cache-Control"] = "private, no-store"
++
++    return response
++
+ 
++def _application_for_reviewer(request, application_id):
++    """
+     Same access rule as candidate_detail: recruitment staff, or the
+-    candidate who owns the application -- nobody else. Served inline
+-    from the database (never from /media/), private, not cached, and
+-    with sniffing disabled.
++    candidate who owns the application -- nobody else.
++    Returns (application, None) or (None, forbidden_response).
+     """
+ 
+     application = get_object_or_404(
+@@ -205,10 +240,27 @@
+     )
+ 
+     if not (is_staff or is_owner):
+-        return HttpResponseForbidden(
++        return None, HttpResponseForbidden(
+             "You do not have permission to view this document."
+         )
+ 
++    return application, None
++
++
++_NOT_STORED = (
++    "The original file is not stored (it was uploaded before file "
++    "storage was enabled)."
++)
++
++
++@login_required
++def supporting_document_file(request, application_id, document_id):
++    """Open one uploaded supporting document (PDF) in the browser."""
++
++    application, denied = _application_for_reviewer(request, application_id)
++    if denied:
++        return denied
++
+     document = get_object_or_404(
+         application.supporting_documents,
+         id=document_id
+@@ -218,32 +270,43 @@
+ 
+     if not data:
+         return HttpResponse(
+-            "The original file for this document is not stored "
+-            "(it was uploaded before file storage was enabled).",
+-            status=404,
++            _NOT_STORED, status=404,
+             content_type="text/plain; charset=utf-8"
+         )
+ 
+-    is_pdf = data[:5] == b"%PDF-"
++    return _pdf_response(data, document.original_name)
+ 
+-    response = HttpResponse(
+-        data,
+-        content_type="application/pdf" if is_pdf else "application/octet-stream"
+-    )
+ 
+-    # ASCII-only, no quotes or control characters in the header value.
+-    safe_name = "".join(
+-        c if (c.isascii() and c.isalnum()) or c in "._- " else "_"
+-        for c in (document.original_name or "document.pdf")
+-    )[:100] or "document.pdf"
++@login_required
++def application_cv_file(request, application_id):
++    """
++    Open the CV of this application. Uses the copy saved at submission;
++    for older applications falls back to the candidate's CV file on the
++    web server's disk if it is still there.
++    """
+ 
+-    response["Content-Disposition"] = (
+-        f'{"inline" if is_pdf else "attachment"}; filename="{safe_name}"'
++    application, denied = _application_for_reviewer(request, application_id)
++    if denied:
++        return denied
++
++    copy = ApplicationCvFile.objects.filter(application=application).first()
++
++    if copy is not None and copy.pdf_bytes:
++        return _pdf_response(bytes(copy.pdf_bytes), copy.original_name)
++
++    cv = application.candidate.cv_file
++
++    try:
++        if cv and cv.storage.exists(cv.name):
++            with cv.open("rb") as handle:
++                return _pdf_response(handle.read(), cv.name.rsplit("/", 1)[-1])
++    except (OSError, ValueError):
++        pass
++
++    return HttpResponse(
++        _NOT_STORED, status=404,
++        content_type="text/plain; charset=utf-8"
+     )
+-    response["X-Content-Type-Options"] = "nosniff"
+-    response["Cache-Control"] = "private, no-store"
+-
+-    return response
+ 
+ 
+ @login_required
+@@ -400,6 +463,7 @@
+         # never to candidates or other staff roles.
+         "can_view_audit": _can_make_final_decision(request.user),
+         "is_staff_reviewer": is_staff,
++        "cv_available": _cv_available(application),
+         # defer(): the list must not load every PDF just to show a row;
+         # has_file says whether the original can be opened.
+         "supporting_documents": list(
+@@ -735,6 +799,14 @@
+                     }
+                 )
+ 
++                ApplicationCvFile.objects.update_or_create(
++                    application=application,
++                    defaults={
++                        "pdf_bytes": pdf_bytes,
++                        "original_name": cv_file.name[:255],
++                    }
++                )
++
+                 store_supporting_documents(application, supporting_items)
+ 
+         except (_AlreadyApplied, IntegrityError, OperationalError) as error:
+--- a/talent/urls.py
++++ b/talent/urls.py
+@@ -9,6 +9,7 @@
+     ranking_by_job,
+     candidate_detail,
+     supporting_document_file,
++    application_cv_file,
+     create_job,
+     test_semantic_matching,
+     my_applications
+@@ -70,6 +71,11 @@
+         name="candidate_detail"
+     ),
+     path(
++        "ranking/<int:application_id>/cv/",
++        application_cv_file,
++        name="application_cv_file"
++    ),
++    path(
+         "ranking/<int:application_id>/documents/<int:document_id>/",
+         supporting_document_file,
+         name="supporting_document_file"
+--- a/talent/admin.py
++++ b/talent/admin.py
+@@ -5,6 +5,7 @@
+     Candidate,
+     Application,
+     ApplicationSupportingDocument,
++    ApplicationCvFile,
+     HumanDecision
+ )
+ 
+@@ -14,3 +15,4 @@
+ admin.site.register(Application)
+ admin.site.register(HumanDecision)
+ admin.site.register(ApplicationSupportingDocument)
++admin.site.register(ApplicationCvFile)
+--- a/talent/templates/talent/candidate_detail.html
++++ b/talent/templates/talent/candidate_detail.html
+@@ -10,7 +10,7 @@
+    nothing about the AI score/decision/confidence block or any
+    candidate/application data changes. */
+ .cd-header-text{min-width:0;flex:1 1 260px}</style>{% endblock %}
+-{% block content %}<div class="page-header d-flex flex-wrap justify-content-between gap-3"><div class="cd-header-text"><div class="page-kicker">Candidate Intelligence</div><h1 class="fw-bold text-break">{{ application.candidate.full_name }}</h1><p class="text-muted mb-0 text-break">{{ application.job.title }} · {{ application.candidate.email }}</p></div><div class="text-end"><div class="score-xl">{{ application.ai_score }}</div><span class="badge rounded-pill {% if application.ai_decision == 'Highly Recommended' %}text-bg-success{% elif application.ai_decision == 'Recommended' %}badge-tl{% elif application.ai_decision == 'Not Recommended' %}text-bg-danger{% elif application.ai_decision %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ application.ai_decision|default:'Pending' }}</span><div class="small text-muted mt-2">Confidence {{ application.ai_confidence }}%</div></div></div><div class="row g-4"><div class="col-lg-6"><div class="page-card p-4 h-100"><h2 class="h5 fw-bold">Candidate Profile</h2><div class="mt-3"><div class="text-muted small">Education</div><div>{{ application.ai_profile.education|default:application.candidate.education|default:'—' }}</div></div><div class="mt-3"><div class="text-muted small">Experience</div><div>{{ application.ai_profile.years_experience|default:application.candidate.years_experience }} years</div></div><div class="mt-3"><div class="text-muted small">Professional Summary</div><div>{{ application.ai_profile.summary|default:application.candidate.professional_summary|default:'—' }}</div></div><div class="mt-3"><div class="text-muted small mb-2">Skills</div><div class="d-flex flex-wrap gap-2">{% for s in application.ai_profile.skills %}<span class="badge badge-tl">{{ s }}</span>{% empty %}<span class="text-muted">—</span>{% endfor %}</div></div></div></div><div class="col-lg-6"><div class="page-card p-4 h-100"><h2 class="h5 fw-bold">Job Requirement</h2><div class="mt-3"><div class="text-muted small">Position</div><div>{{ application.job.title }}</div></div><div class="mt-3"><div class="text-muted small">Department</div><div>{{ application.job.department }}</div></div><div class="mt-3"><div class="text-muted small">Requirements</div><div>{{ application.job.requirements }}</div></div><div class="mt-3"><div class="text-muted small mb-2">Required Skills</div><div class="d-flex flex-wrap gap-2">{% for s in application.job.skills.all %}<span class="badge text-bg-dark">{{ s.name }}</span>{% empty %}<span class="text-muted">—</span>{% endfor %}</div></div></div></div></div>{% if supporting_documents %}<div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Supporting Documents</h2><div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>Type</th><th>File</th><th>Status</th><th class="text-end">Open</th></tr></thead><tbody>{% for d in supporting_documents %}<tr><td>{{ d.get_doc_type_display }}</td><td class="text-break">{{ d.original_name }}</td><td>{% if d.status == 'processed' %}<span class="badge text-bg-success">Processed</span>{% elif d.status == 'low_quality' %}<span class="badge text-bg-warning">Low scan quality</span>{% elif d.status == 'pending' %}<span class="badge text-bg-secondary">Waiting to be read</span>{% else %}<span class="badge text-bg-danger">Could not be read</span>{% endif %}{% if d.status == 'failed' and d.error_message %}<div class="small text-muted mt-1">{{ d.error_message }}</div>{% endif %}</td><td class="text-end">{% if d.has_file %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'supporting_document_file' application.id d.id %}" target="_blank" rel="noopener">View</a>{% else %}<span class="text-muted small">File not stored</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% if is_staff_reviewer and document_review.needs_human_review %}<div class="alert alert-warning mt-3 mb-0"><strong>Flagged for human review</strong><ul class="mb-0 mt-2">{% for r in document_review.review_reasons %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endif %}</div>{% endif %}{% if is_staff_reviewer and requirement_matching.rows %}<div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Document-Grounded Requirement Matching</h2><p class="text-muted small mb-3">{{ requirement_matching.note }}</p><div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Requirement</th><th>Status</th><th>Basis</th><th>Evidence</th></tr></thead><tbody>{% for r in requirement_matching.rows %}<tr><td>{{ r.requirement }}</td><td>{% if r.status == 'matched' %}<span class="badge text-bg-success">Matched</span>{% elif r.status == 'not_matched' %}<span class="badge text-bg-danger">Not matched</span>{% elif r.status == 'needs_human_review' %}<span class="badge text-bg-warning">Needs human review</span>{% else %}<span class="badge text-bg-secondary">Insufficient evidence</span>{% endif %}</td><td class="small">{% if r.basis == 'cv_claim' %}CV claim (not verified){% elif r.basis == 'document_verified' %}Verified by document{% elif r.basis == 'cv_claim_and_document_verified' %}CV claim + document{% else %}&mdash;{% endif %}</td><td class="small text-muted">{{ r.reason }}{% for e in r.evidence %}<div class="mt-1">{% if e.quote %}&ldquo;{{ e.quote|truncatechars:160 }}&rdquo; {% endif %}<span class="fst-italic">{{ e.document|default:"cv" }}{% if e.page %}, p.{{ e.page }}{% endif %}</span></div>{% endfor %}</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}<div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Rule Engine</h2><p>Eligibility: {% if application.ai_rule_result.eligible %}<span class="badge text-bg-success">PASS</span>{% else %}<span class="badge text-bg-danger">FAIL</span>{% endif %}</p><div class="row"><div class="col-md-4"><div class="metric"><div class="text-muted small">Passed Rules</div><ul class="mb-0 mt-2">{% for x in application.ai_rule_result.passed_rules %}<li>{{ x }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div></div><div class="col-md-4"><div class="metric"><div class="text-muted small">Failed Rules</div><ul class="mb-0 mt-2">{% for x in application.ai_rule_result.failed_rules %}<li>{{ x }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div></div><div class="col-md-4"><div class="metric"><div class="text-muted small">Warnings</div><ul class="mb-0 mt-2">{% for x in application.ai_rule_result.warnings %}<li>{{ x }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div></div></div></div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Semantic Matching</h2><div class="d-flex justify-content-between mb-2"><span class="text-muted">Overall Score</span><strong>{{ application.ai_semantic_result.overall_score }}</strong></div><div class="progress" style="height:12px"><div class="progress-bar" style="width:{{ application.ai_semantic_result.overall_score }}%"></div></div>{% for k,v in application.ai_semantic_result.dimension_scores.items %}<div class="d-flex justify-content-between small mt-3 mb-1"><span>{{ k|title }}</span><span>{{ v }}</span></div><div class="progress" style="height:8px"><div class="progress-bar bg-info" style="width:{{ v }}%"></div></div>{% endfor %}</div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Skill Gap Analysis</h2><div class="row"><div class="col-md-6"><h3 class="h6">Matched Skills</h3><ul>{% for s in application.ai_skill_gap.matched_skills %}<li>{{ s }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div><div class="col-md-6"><h3 class="h6">Missing Skills</h3><ul>{% for s in application.ai_skill_gap.missing_skills %}<li class="text-danger">{{ s }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div></div></div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Requirement &harr; Evidence Matrix</h2><p class="text-muted small mb-3">Every individual requirement checked against this candidate's extracted evidence — the same data behind the Rule Engine and Skill Gap cards above, in one auditable table.</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Requirement</th><th>Candidate Evidence</th><th class="text-center">Result</th></tr></thead><tbody>{% for row in application.ai_rule_result.matrix %}<tr><td>{{ row.requirement }}</td><td class="text-muted">{{ row.evidence }}</td><td class="text-center">{% if row.met %}<span class="badge text-bg-success">&check;</span>{% else %}<span class="badge text-bg-danger">&cross;</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="3" class="text-center text-muted py-3">No requirement matrix available.</td></tr>{% endfor %}</tbody></table></div></div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Legal Reference Evidence <span class="badge text-bg-light fw-normal">Per job, not per candidate</span></h2><p class="text-muted small mb-3">Retrieved once from the national civil service regulations when this job was created, and considered by the AI alongside this candidate's CV.</p>{% if application.ai_rag_context.evidence %}<div class="row g-3">{% for item in application.ai_rag_context.evidence %}<div class="col-md-6"><div class="border rounded p-3 h-100"><div class="d-flex justify-content-between align-items-center mb-1"><span class="fw-semibold small">{{ item.document }}</span><span class="badge badge-tl">relevance {{ item.score|floatformat:2 }}</span></div><p class="text-muted small mb-0">{{ item.excerpt }}</p></div></div>{% endfor %}</div>{% else %}<p class="text-muted small mb-0">No regulatory context was retrieved for this job (RAG service may have been unavailable when this job was created) — the fusion score fell back to the default policy weight for this application.</p>{% endif %}</div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Candidate-Specific Legal Evidence <span class="badge text-bg-light fw-normal">Per candidate</span></h2><p class="text-muted small mb-3">Targeted retrieval for THIS candidate's specific gaps against THIS job's requirements — in addition to, not a replacement for, the job-level regulations above. This is grounding context only; it does not by itself determine eligibility — the Rule Engine above remains the authoritative source for mandatory requirements.</p>{% if application.ai_rag_context.candidate_legal_evidence %}<div class="row g-3">{% for dimension, info in application.ai_rag_context.candidate_legal_evidence.items %}{% if info.status != 'not_applicable' %}<div class="col-md-6"><div class="border rounded p-3 h-100"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><span class="fw-semibold small text-capitalize">{{ dimension }}</span><span class="badge {% if info.status == 'evidence_found' %}text-bg-success{% elif info.status == 'evidence_insufficient' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{% if info.status == 'evidence_found' %}Evidence Found{% elif info.status == 'evidence_not_found' %}Evidence Not Found{% elif info.status == 'evidence_insufficient' %}Evidence Insufficient{% elif info.status == 'not_applicable' %}Not Applicable{% else %}{{ info.status|default:"Unknown" }}{% endif %}</span></div>{% for item in info.evidence %}<div class="mt-2 pt-2 border-top"><div class="d-flex justify-content-between align-items-center mb-1"><span class="text-muted small">{{ item.source|default:"unknown source" }}</span><span class="badge badge-tl">score {{ item.score|floatformat:2 }}</span></div><p class="text-muted small mb-0">{{ item.verbatim_text|default:"—"|truncatechars:400 }}</p></div>{% empty %}<p class="text-muted small mb-0 mt-2">No supporting evidence retrieved for this dimension.</p>{% endfor %}</div></div>{% endif %}{% endfor %}</div>{% else %}<p class="text-muted small mb-0">No candidate-specific legal evidence was retrieved for this application — either every dimension already met the job's requirements (no gap to check), or candidate-specific legal RAG (NEW_CANDIDATE_RAG) was not active when this application was processed.</p>{% endif %}</div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Explainable AI</h2><h3 class="h6 mt-3">Reasoning</h3><ul>{% for x in application.ai_explainable_report.reasoning %}<li>{{ x }}</li>{% empty %}<li>Not available</li>{% endfor %}</ul><h3 class="h6 mt-4">Risks</h3><ul>{% for x in application.ai_explainable_report.risks %}<li>{{ x }}</li>{% empty %}<li>None reported</li>{% endfor %}</ul><h3 class="h6 mt-4">Recommendation</h3><p>{{ application.ai_explainable_report.recommendation|default:application.ai_feedback }}</p></div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Human Review <span class="badge text-bg-light fw-normal">Final decision — AI cannot set this</span></h2>{% if application.human_decision %}<div class="alert {% if application.human_decision.decision == 'approved' %}alert-success{% else %}alert-danger{% endif %} mb-0"><strong>{{ application.human_decision.get_decision_display }}</strong> by {{ application.human_decision.decided_by|default:"an unlisted user" }} on {{ application.human_decision.updated_at|date:"Y-m-d H:i" }}{% if not application.human_decision.agreed_with_ai %} &mdash; <span class="fw-semibold">overrides the AI recommendation</span>{% endif %}<div class="mt-2 text-muted small">Reason: {{ application.human_decision.reason }}</div></div>{% if can_decide %}<p class="text-muted small mt-3 mb-0">This decision is final and cannot be changed from this page.</p>{% endif %}{% else %}<p class="text-muted small mb-3">The AI recommendation above is evidence, not a decision. Record the recruiter's final call and reason below — this becomes part of the permanent audit record for this application.</p>{% if can_decide %}<form method="POST"><input type="hidden" name="form_type" value="human_decision">{% csrf_token %}<div class="mb-3"><textarea name="reason" class="form-control" rows="2" placeholder="Reason for this decision (required)" required></textarea></div><div class="d-flex gap-2"><button type="submit" name="decision" value="approved" class="btn btn-tl">Approve Candidate</button><button type="submit" name="decision" value="rejected" class="btn btn-outline-danger">Reject Candidate</button></div></form>{% else %}<div class="alert alert-secondary mb-0">Only an administrator can record the final decision. This application is awaiting administrator review.</div>{% endif %}{% endif %}</div>
++{% block content %}<div class="page-header d-flex flex-wrap justify-content-between gap-3"><div class="cd-header-text"><div class="page-kicker">Candidate Intelligence</div><h1 class="fw-bold text-break">{{ application.candidate.full_name }}</h1><p class="text-muted mb-0 text-break">{{ application.job.title }} · {{ application.candidate.email }}</p></div><div class="text-end"><div class="score-xl">{{ application.ai_score }}</div><span class="badge rounded-pill {% if application.ai_decision == 'Highly Recommended' %}text-bg-success{% elif application.ai_decision == 'Recommended' %}badge-tl{% elif application.ai_decision == 'Not Recommended' %}text-bg-danger{% elif application.ai_decision %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{{ application.ai_decision|default:'Pending' }}</span><div class="small text-muted mt-2">Confidence {{ application.ai_confidence }}%</div></div></div><div class="row g-4"><div class="col-lg-6"><div class="page-card p-4 h-100"><div class="d-flex justify-content-between align-items-center gap-2"><h2 class="h5 fw-bold mb-0">Candidate Profile</h2>{% if cv_available %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'application_cv_file' application.id %}" target="_blank" rel="noopener">View CV</a>{% else %}<span class="text-muted small">CV file not stored</span>{% endif %}</div><div class="mt-3"><div class="text-muted small">Education</div><div>{{ application.ai_profile.education|default:application.candidate.education|default:'—' }}</div></div><div class="mt-3"><div class="text-muted small">Experience</div><div>{{ application.ai_profile.years_experience|default:application.candidate.years_experience }} years</div></div><div class="mt-3"><div class="text-muted small">Professional Summary</div><div>{{ application.ai_profile.summary|default:application.candidate.professional_summary|default:'—' }}</div></div><div class="mt-3"><div class="text-muted small mb-2">Skills</div><div class="d-flex flex-wrap gap-2">{% for s in application.ai_profile.skills %}<span class="badge badge-tl">{{ s }}</span>{% empty %}<span class="text-muted">—</span>{% endfor %}</div></div></div></div><div class="col-lg-6"><div class="page-card p-4 h-100"><h2 class="h5 fw-bold">Job Requirement</h2><div class="mt-3"><div class="text-muted small">Position</div><div>{{ application.job.title }}</div></div><div class="mt-3"><div class="text-muted small">Department</div><div>{{ application.job.department }}</div></div><div class="mt-3"><div class="text-muted small">Requirements</div><div>{{ application.job.requirements }}</div></div><div class="mt-3"><div class="text-muted small mb-2">Required Skills</div><div class="d-flex flex-wrap gap-2">{% for s in application.job.skills.all %}<span class="badge text-bg-dark">{{ s.name }}</span>{% empty %}<span class="text-muted">—</span>{% endfor %}</div></div></div></div></div>{% if supporting_documents %}<div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Supporting Documents</h2><div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>Type</th><th>File</th><th>Status</th><th class="text-end">Open</th></tr></thead><tbody>{% for d in supporting_documents %}<tr><td>{{ d.get_doc_type_display }}</td><td class="text-break">{{ d.original_name }}</td><td>{% if d.status == 'processed' %}<span class="badge text-bg-success">Processed</span>{% elif d.status == 'low_quality' %}<span class="badge text-bg-warning">Low scan quality</span>{% elif d.status == 'pending' %}<span class="badge text-bg-secondary">Waiting to be read</span>{% else %}<span class="badge text-bg-danger">Could not be read</span>{% endif %}{% if d.status == 'failed' and d.error_message %}<div class="small text-muted mt-1">{{ d.error_message }}</div>{% endif %}</td><td class="text-end">{% if d.has_file %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'supporting_document_file' application.id d.id %}" target="_blank" rel="noopener">View</a>{% else %}<span class="text-muted small">File not stored</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% if is_staff_reviewer and document_review.needs_human_review %}<div class="alert alert-warning mt-3 mb-0"><strong>Flagged for human review</strong><ul class="mb-0 mt-2">{% for r in document_review.review_reasons %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endif %}</div>{% endif %}{% if is_staff_reviewer and requirement_matching.rows %}<div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Document-Grounded Requirement Matching</h2><p class="text-muted small mb-3">{{ requirement_matching.note }}</p><div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Requirement</th><th>Status</th><th>Basis</th><th>Evidence</th></tr></thead><tbody>{% for r in requirement_matching.rows %}<tr><td>{{ r.requirement }}</td><td>{% if r.status == 'matched' %}<span class="badge text-bg-success">Matched</span>{% elif r.status == 'not_matched' %}<span class="badge text-bg-danger">Not matched</span>{% elif r.status == 'needs_human_review' %}<span class="badge text-bg-warning">Needs human review</span>{% else %}<span class="badge text-bg-secondary">Insufficient evidence</span>{% endif %}</td><td class="small">{% if r.basis == 'cv_claim' %}CV claim (not verified){% elif r.basis == 'document_verified' %}Verified by document{% elif r.basis == 'cv_claim_and_document_verified' %}CV claim + document{% else %}&mdash;{% endif %}</td><td class="small text-muted">{{ r.reason }}{% for e in r.evidence %}<div class="mt-1">{% if e.quote %}&ldquo;{{ e.quote|truncatechars:160 }}&rdquo; {% endif %}<span class="fst-italic">{{ e.document|default:"cv" }}{% if e.page %}, p.{{ e.page }}{% endif %}</span></div>{% endfor %}</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}<div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Rule Engine</h2><p>Eligibility: {% if application.ai_rule_result.eligible %}<span class="badge text-bg-success">PASS</span>{% else %}<span class="badge text-bg-danger">FAIL</span>{% endif %}</p><div class="row"><div class="col-md-4"><div class="metric"><div class="text-muted small">Passed Rules</div><ul class="mb-0 mt-2">{% for x in application.ai_rule_result.passed_rules %}<li>{{ x }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div></div><div class="col-md-4"><div class="metric"><div class="text-muted small">Failed Rules</div><ul class="mb-0 mt-2">{% for x in application.ai_rule_result.failed_rules %}<li>{{ x }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div></div><div class="col-md-4"><div class="metric"><div class="text-muted small">Warnings</div><ul class="mb-0 mt-2">{% for x in application.ai_rule_result.warnings %}<li>{{ x }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div></div></div></div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Semantic Matching</h2><div class="d-flex justify-content-between mb-2"><span class="text-muted">Overall Score</span><strong>{{ application.ai_semantic_result.overall_score }}</strong></div><div class="progress" style="height:12px"><div class="progress-bar" style="width:{{ application.ai_semantic_result.overall_score }}%"></div></div>{% for k,v in application.ai_semantic_result.dimension_scores.items %}<div class="d-flex justify-content-between small mt-3 mb-1"><span>{{ k|title }}</span><span>{{ v }}</span></div><div class="progress" style="height:8px"><div class="progress-bar bg-info" style="width:{{ v }}%"></div></div>{% endfor %}</div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Skill Gap Analysis</h2><div class="row"><div class="col-md-6"><h3 class="h6">Matched Skills</h3><ul>{% for s in application.ai_skill_gap.matched_skills %}<li>{{ s }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div><div class="col-md-6"><h3 class="h6">Missing Skills</h3><ul>{% for s in application.ai_skill_gap.missing_skills %}<li class="text-danger">{{ s }}</li>{% empty %}<li>None</li>{% endfor %}</ul></div></div></div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Requirement &harr; Evidence Matrix</h2><p class="text-muted small mb-3">Every individual requirement checked against this candidate's extracted evidence — the same data behind the Rule Engine and Skill Gap cards above, in one auditable table.</p><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Requirement</th><th>Candidate Evidence</th><th class="text-center">Result</th></tr></thead><tbody>{% for row in application.ai_rule_result.matrix %}<tr><td>{{ row.requirement }}</td><td class="text-muted">{{ row.evidence }}</td><td class="text-center">{% if row.met %}<span class="badge text-bg-success">&check;</span>{% else %}<span class="badge text-bg-danger">&cross;</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="3" class="text-center text-muted py-3">No requirement matrix available.</td></tr>{% endfor %}</tbody></table></div></div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Legal Reference Evidence <span class="badge text-bg-light fw-normal">Per job, not per candidate</span></h2><p class="text-muted small mb-3">Retrieved once from the national civil service regulations when this job was created, and considered by the AI alongside this candidate's CV.</p>{% if application.ai_rag_context.evidence %}<div class="row g-3">{% for item in application.ai_rag_context.evidence %}<div class="col-md-6"><div class="border rounded p-3 h-100"><div class="d-flex justify-content-between align-items-center mb-1"><span class="fw-semibold small">{{ item.document }}</span><span class="badge badge-tl">relevance {{ item.score|floatformat:2 }}</span></div><p class="text-muted small mb-0">{{ item.excerpt }}</p></div></div>{% endfor %}</div>{% else %}<p class="text-muted small mb-0">No regulatory context was retrieved for this job (RAG service may have been unavailable when this job was created) — the fusion score fell back to the default policy weight for this application.</p>{% endif %}</div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Candidate-Specific Legal Evidence <span class="badge text-bg-light fw-normal">Per candidate</span></h2><p class="text-muted small mb-3">Targeted retrieval for THIS candidate's specific gaps against THIS job's requirements — in addition to, not a replacement for, the job-level regulations above. This is grounding context only; it does not by itself determine eligibility — the Rule Engine above remains the authoritative source for mandatory requirements.</p>{% if application.ai_rag_context.candidate_legal_evidence %}<div class="row g-3">{% for dimension, info in application.ai_rag_context.candidate_legal_evidence.items %}{% if info.status != 'not_applicable' %}<div class="col-md-6"><div class="border rounded p-3 h-100"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><span class="fw-semibold small text-capitalize">{{ dimension }}</span><span class="badge {% if info.status == 'evidence_found' %}text-bg-success{% elif info.status == 'evidence_insufficient' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">{% if info.status == 'evidence_found' %}Evidence Found{% elif info.status == 'evidence_not_found' %}Evidence Not Found{% elif info.status == 'evidence_insufficient' %}Evidence Insufficient{% elif info.status == 'not_applicable' %}Not Applicable{% else %}{{ info.status|default:"Unknown" }}{% endif %}</span></div>{% for item in info.evidence %}<div class="mt-2 pt-2 border-top"><div class="d-flex justify-content-between align-items-center mb-1"><span class="text-muted small">{{ item.source|default:"unknown source" }}</span><span class="badge badge-tl">score {{ item.score|floatformat:2 }}</span></div><p class="text-muted small mb-0">{{ item.verbatim_text|default:"—"|truncatechars:400 }}</p></div>{% empty %}<p class="text-muted small mb-0 mt-2">No supporting evidence retrieved for this dimension.</p>{% endfor %}</div></div>{% endif %}{% endfor %}</div>{% else %}<p class="text-muted small mb-0">No candidate-specific legal evidence was retrieved for this application — either every dimension already met the job's requirements (no gap to check), or candidate-specific legal RAG (NEW_CANDIDATE_RAG) was not active when this application was processed.</p>{% endif %}</div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Explainable AI</h2><h3 class="h6 mt-3">Reasoning</h3><ul>{% for x in application.ai_explainable_report.reasoning %}<li>{{ x }}</li>{% empty %}<li>Not available</li>{% endfor %}</ul><h3 class="h6 mt-4">Risks</h3><ul>{% for x in application.ai_explainable_report.risks %}<li>{{ x }}</li>{% empty %}<li>None reported</li>{% endfor %}</ul><h3 class="h6 mt-4">Recommendation</h3><p>{{ application.ai_explainable_report.recommendation|default:application.ai_feedback }}</p></div><div class="page-card p-4 mt-4"><h2 class="h5 fw-bold">Human Review <span class="badge text-bg-light fw-normal">Final decision — AI cannot set this</span></h2>{% if application.human_decision %}<div class="alert {% if application.human_decision.decision == 'approved' %}alert-success{% else %}alert-danger{% endif %} mb-0"><strong>{{ application.human_decision.get_decision_display }}</strong> by {{ application.human_decision.decided_by|default:"an unlisted user" }} on {{ application.human_decision.updated_at|date:"Y-m-d H:i" }}{% if not application.human_decision.agreed_with_ai %} &mdash; <span class="fw-semibold">overrides the AI recommendation</span>{% endif %}<div class="mt-2 text-muted small">Reason: {{ application.human_decision.reason }}</div></div>{% if can_decide %}<p class="text-muted small mt-3 mb-0">This decision is final and cannot be changed from this page.</p>{% endif %}{% else %}<p class="text-muted small mb-3">The AI recommendation above is evidence, not a decision. Record the recruiter's final call and reason below — this becomes part of the permanent audit record for this application.</p>{% if can_decide %}<form method="POST"><input type="hidden" name="form_type" value="human_decision">{% csrf_token %}<div class="mb-3"><textarea name="reason" class="form-control" rows="2" placeholder="Reason for this decision (required)" required></textarea></div><div class="d-flex gap-2"><button type="submit" name="decision" value="approved" class="btn btn-tl">Approve Candidate</button><button type="submit" name="decision" value="rejected" class="btn btn-outline-danger">Reject Candidate</button></div></form>{% else %}<div class="alert alert-secondary mb-0">Only an administrator can record the final decision. This application is awaiting administrator review.</div>{% endif %}{% endif %}</div>
+ 
+ {% if can_view_audit %}
+ 
+--- /dev/null
++++ b/talent/migrations/0013_application_cv_file.py
+@@ -0,0 +1,42 @@
++# Generated by Django 4.2.30 on 2026-10-25 08:14
++
++from django.db import migrations, models
++import django.db.models.deletion
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [
++        ("talent", "0012_supporting_documents_and_unified_candidate"),
++    ]
++
++    operations = [
++        migrations.CreateModel(
++            name="ApplicationCvFile",
++            fields=[
++                (
++                    "id",
++                    models.BigAutoField(
++                        auto_created=True,
++                        primary_key=True,
++                        serialize=False,
++                        verbose_name="ID",
++                    ),
++                ),
++                ("pdf_bytes", models.BinaryField()),
++                (
++                    "original_name",
++                    models.CharField(blank=True, default="", max_length=255),
++                ),
++                ("created_at", models.DateTimeField(auto_now_add=True)),
++                (
++                    "application",
++                    models.OneToOneField(
++                        on_delete=django.db.models.deletion.CASCADE,
++                        related_name="cv_copy",
++                        to="talent.application",
++                    ),
++                ),
++            ],
++        ),
++    ]
+--- /dev/null
++++ b/talent/test_cv_view.py
+@@ -0,0 +1,130 @@
++"""Opening the CV of an application from the candidate page."""
++
++from django.core.files.base import ContentFile
++from django.test import TestCase, override_settings
++from django.urls import reverse
++import shutil
++import tempfile
++
++from accounts.models import User
++from talent.models import Application, ApplicationCvFile, Candidate, Job
++from django.core.files.uploadedfile import SimpleUploadedFile
++from talent.tests import _make_role, _native_pdf_bytes
++
++PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
++MEDIA = tempfile.mkdtemp()
++
++
++@override_settings(MEDIA_ROOT=MEDIA)
++class CvViewTests(TestCase):
++
++    @classmethod
++    def tearDownClass(cls):
++        super().tearDownClass()
++        shutil.rmtree(MEDIA, ignore_errors=True)
++
++    def setUp(self):
++        cand_role = _make_role("Candidate")
++        hr_role = _make_role("HR Officer", ["recruitment_manage"])
++        self.job = Job.objects.create(
++            title="J", department="ICT", description="x", requirements="x",
++            ai_job_profile={}, ai_processed=True)
++        self.owner = User.objects.create_user(
++            username="own", password="pass12345", email="own@x.com",
++            role=cand_role, is_verified=True)
++        self.other = User.objects.create_user(
++            username="oth", password="pass12345", email="oth@x.com",
++            role=cand_role, is_verified=True)
++        self.hr = User.objects.create_user(
++            username="hr", password="pass12345", email="hr@x.com",
++            role=hr_role, is_verified=True)
++        self.profile = Candidate.objects.create(
++            user=self.owner, full_name="O", email="o-cv@x.com")
++        self.app = Application.objects.create(candidate=self.profile, job=self.job)
++        self.url = reverse("application_cv_file", args=[self.app.id])
++
++    def login(self, email):
++        self.client.login(email=email, password="pass12345")
++
++    def test_anonymous_is_sent_to_login(self):
++        r = self.client.get(self.url)
++        self.assertEqual(r.status_code, 302)
++        self.assertIn("/accounts/login/", r.url)
++
++    def test_owner_and_staff_open_the_saved_copy_inline(self):
++        ApplicationCvFile.objects.create(
++            application=self.app, pdf_bytes=PDF, original_name="my cv.pdf")
++        for email in ("own@x.com", "hr@x.com"):
++            self.client.logout(); self.login(email)
++            r = self.client.get(self.url)
++            self.assertEqual(r.status_code, 200, email)
++            self.assertEqual(r["Content-Type"], "application/pdf")
++            self.assertTrue(r["Content-Disposition"].startswith("inline"))
++            self.assertEqual(r["X-Content-Type-Options"], "nosniff")
++            self.assertEqual(r.content, PDF)
++
++    def test_another_candidate_is_refused(self):
++        ApplicationCvFile.objects.create(
++            application=self.app, pdf_bytes=PDF, original_name="cv.pdf")
++        self.login("oth@x.com")
++        self.assertEqual(self.client.get(self.url).status_code, 403)
++
++    def test_older_application_falls_back_to_the_candidate_file(self):
++        self.profile.cv_file.save("old.pdf", ContentFile(PDF))
++        self.login("hr@x.com")
++        r = self.client.get(self.url)
++        self.assertEqual(r.status_code, 200)
++        self.assertEqual(r.content, PDF)
++
++    def test_no_file_anywhere_gives_a_clear_404(self):
++        self.login("hr@x.com")
++        r = self.client.get(self.url)
++        self.assertEqual(r.status_code, 404)
++        self.assertIn(b"not stored", r.content)
++
++    def test_page_shows_view_cv_only_when_a_file_exists(self):
++        self.login("hr@x.com")
++        detail = reverse("candidate_detail", args=[self.app.id])
++        page = self.client.get(detail).content.decode()
++        self.assertNotIn(self.url, page)
++        self.assertIn("CV file not stored", page)
++        ApplicationCvFile.objects.create(
++            application=self.app, pdf_bytes=PDF, original_name="cv.pdf")
++        page = self.client.get(detail).content.decode()
++        self.assertIn(self.url, page)
++        self.assertIn("View CV", page)
++
++    def test_copy_is_deleted_with_the_application(self):
++        ApplicationCvFile.objects.create(
++            application=self.app, pdf_bytes=PDF, original_name="cv.pdf")
++        self.app.delete()
++        self.assertFalse(ApplicationCvFile.objects.exists())
++
++
++@override_settings(MEDIA_ROOT=MEDIA)
++class ApplyStoresCvCopyTests(TestCase):
++
++    def test_submitting_an_application_saves_a_copy_of_the_cv(self):
++        cand_role = _make_role("Candidate")
++        job = Job.objects.create(
++            title="J", department="ICT", description="x", requirements="x",
++            ai_job_profile={"job_title": "J", "education": "Bachelor",
++                            "years_experience": 0, "languages": [],
++                            "certifications": [], "skills": []},
++            ai_processed=True,
++            ai_rag_context={"evidence": [], "best_evidence_score": 0,
++                            "grounded": False, "error": None})
++        user = User.objects.create_user(
++            username="ap", password="pass12345", email="ap@x.com",
++            first_name="Ap", role=cand_role, is_verified=True)
++        self.client.login(email="ap@x.com", password="pass12345")
++        pdf = _native_pdf_bytes()
++        self.client.post(
++            reverse("apply_job", kwargs={"job_id": job.id}),
++            {"full_name": "Ap", "email": "ap@x.com",
++             "cv_file": SimpleUploadedFile("cv.pdf", pdf, content_type="application/pdf"),
++             "education_file": SimpleUploadedFile("d.pdf", pdf, content_type="application/pdf")},
++            follow=True)
++        app = Application.objects.get(candidate__user=user, job=job)
++        self.assertEqual(bytes(app.cv_copy.pdf_bytes), pdf)
++        self.assertEqual(app.cv_copy.original_name, "cv.pdf")

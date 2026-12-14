@@ -1,0 +1,12 @@
+{
+ "version": "legal-corpus-v2.0.0",
+ "built_at": "2026-11-26T19:47:53",
+ "embedding_model": "BAAI/bge-base-en-v1.5",
+ "official_embedder": true,
+ "n_chunks": 117,
+ "dimension": 768,
+ "default_tiers": [
+  "primary_pt",
+  "secondary_en_only_pending_pt"
+ ]
+}

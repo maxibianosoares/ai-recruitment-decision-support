@@ -1,0 +1,52 @@
+{
+  "built_at": "2026-11-26 17:58:21",
+  "pipeline_version": "legal-validation-pilot-0.1.0",
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "official_embedder": true,
+  "n_chunks": 715,
+  "dimension": 768,
+  "manifest_sha256": "28688f7bcc8d032f801434f382dc7e5daa858899585b5ca477d27e6dfacf4b75",
+  "corpus_sha256": "be86e6ca719b643f7bd629f265956e2a602803afa772487f171ebeb99cd5d740",
+  "documents": [
+    {
+      "doc_id": "DL34_2008_EN",
+      "sha256": "f528602a7329748ec5e78944a9871a6f5d5c70e80030b5183fb9df1394fdce19",
+      "pages_included": null
+    },
+    {
+      "doc_id": "DL22_2011_PT_full",
+      "sha256": "826f496f7bc45c9ffaf245a5aca3b34337fb3a54f346f093311a36e5c70de6a8",
+      "pages_included": null
+    },
+    {
+      "doc_id": "DL44_2011_EN",
+      "sha256": "0c48c785af7ddb797d630dc294f9c8723e92c931362b8ea0c322c0cd8ab8a445",
+      "pages_included": null
+    },
+    {
+      "doc_id": "L5_2009_EN",
+      "sha256": "bebee138f55b7e481cdf241d4a155c616cf645c86e1f8c2cc9ec585163d2134f",
+      "pages_included": null
+    },
+    {
+      "doc_id": "L5_2009_PT_extract",
+      "sha256": "c5929e938ca359ce915d37861d7c8a7c9dab01ead6620611925df4b73d8ceee6",
+      "pages_included": [
+        1,
+        21
+      ]
+    },
+    {
+      "doc_id": "L7_2009_EN",
+      "sha256": "cf09ddb2659eaaad5bc7ad74ebc24ddccf5285ab7ccd9b5b06c82df99b0503ca",
+      "pages_included": null
+    },
+    {
+      "doc_id": "DL3_2026_PT",
+      "sha256": "dc87294678669df0c318c0310aac9e7ebc54c3aab4e342cd4aec488ad7b39aa9",
+      "pages_included": null
+    }
+  ],
+  "max_chunk_chars": 900,
+  "contamination_scan": "passed"
+}

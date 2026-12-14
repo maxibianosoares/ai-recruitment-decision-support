@@ -1,12 +1,7 @@
 import json
-import os
 import sys
 from pathlib import Path
 
-
-# Reproducible benchmark runs: fixed seed and temperature 0 unless the caller overrides them.
-os.environ.setdefault("LLM_SEED", "42")
-os.environ.setdefault("LLM_TEMPERATURE", "0")
 
 # =========================================================
 # MAKE PROJECT ROOT IMPORTABLE
@@ -43,19 +38,11 @@ from rag.evaluation.questions import BENCHMARK_QUESTIONS
 # OUTPUT FILE
 # =========================================================
 
-# Question set is chosen with the BENCHMARK_SET env var (see
-# rag/evaluation/benchmark_sets.py): baseline (default, unchanged) | hngv |
-# dynamic | combined | all. Each set has its own results file; the baseline
-# results file is never overwritten by the others.
-from rag.evaluation.benchmark_sets import RESULT_FILES, current_set, load_set, result_file
-
-BENCHMARK_SET = current_set()
-
 OUTPUT_FILE = (
     PROJECT_ROOT
     / "rag"
     / "evaluation"
-    / result_file(BENCHMARK_SET)
+    / "benchmark_40_results.json"
 )
 
 
@@ -65,7 +52,7 @@ OUTPUT_FILE = (
 
 def load_benchmark():
 
-    return load_set(BENCHMARK_SET)
+    return BENCHMARK_QUESTIONS
 
 # =========================================================
 # RUN BENCHMARK
