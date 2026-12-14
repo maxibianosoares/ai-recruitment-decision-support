@@ -224,8 +224,15 @@ def build(src, out, codes=None, prefix=None, all_vacancies=False):
     if pack.get("overview_text") or len(chosen) > 1:
         name = f"{prefix}_overview.md"
         L = [f"# {pack.get('dataset', 'Vacancies')}: overview table", ""]
-        total = sum(v.get("positions", 0) for v in chosen)
-        L.append(f"{len(chosen)} vacancy notices were processed, together offering {total} positions.")
+        known = [v["positions"] for v in chosen if "positions" in v]
+        if len(known) == len(chosen):
+            L.append(f"{len(chosen)} vacancy notices were processed, together offering {sum(known)} positions.")
+        elif known:  # some counts not read: never present a partial sum as the total
+            L.append(f"{len(chosen)} vacancy notices were processed; the number of positions is stated for "
+                     f"{len(known)} of them only ({sum(known)} positions in those).")
+        else:
+            L.append(f"{len(chosen)} vacancy notices were processed; the number of positions is not stated "
+                     "in the extracted text.")
         L.append("")
         for v in chosen:
             L.append(f"{v['code']}: {v['job_title']}, {v.get('positions', '?')} positions"

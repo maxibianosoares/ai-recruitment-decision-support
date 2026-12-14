@@ -253,6 +253,20 @@ _NOT_STORED = (
 )
 
 
+def _annotate_rag_status(applications):
+    """MIGRASI RAG: menempelkan status RAG baru (hanya TAMPILAN) pada daftar aplikasi. Tidak mengubah
+    urutan/skor. Mode legacy: tidak ada query. Mengembalikan mode aktif."""
+    from rag_integration import config as _cfg, repository as _repo
+    mode = _cfg.get_mode()
+    if mode == "legacy":
+        return mode
+    apps = list(applications)
+    status = _repo.status_map([a.id for a in apps], mode)
+    for a in apps:
+        a.rag_new_status = status.get(a.id, "NOT_RUN")
+    return mode
+
+
 @login_required
 def supporting_document_file(request, application_id, document_id):
     """Open one uploaded supporting document (PDF) in the browser."""
@@ -477,6 +491,16 @@ def candidate_detail(request, application_id):
         "document_review": (application.ai_rag_context or {}).get("document_review"),
         "requirement_matching": (application.unified_candidate or {}).get("requirement_matching"),
     }
+
+    # MIGRASI RAG (2026-11-29): panel RAG baru -- hanya reviewer/staf (bukan kandidat pemilik), hanya
+    # pada mode shadow/new. Mode legacy: tidak ada query dan tidak ada panel (perilaku lama persis).
+    from rag_integration import config as _rag_cfg, repository as _rag_repo
+    _rag_mode = _rag_cfg.get_mode()
+    context["rag_mode"] = _rag_mode
+    context["rag_new"] = None
+    if is_staff and _rag_mode != "legacy":
+        _rag_obj = _rag_repo.latest(application, _rag_mode)
+        context["rag_new"] = _rag_obj.payload if _rag_obj else {"status": "NOT_RUN"}
     return render(
         request,
         "talent/candidate_detail.html",
@@ -919,13 +943,17 @@ def candidate_ranking(request):
         request.GET.get("page")
     )
 
+    page_obj.object_list = list(page_obj.object_list)
+    _rag_mode = _annotate_rag_status(page_obj.object_list)
+
     return render(
         request,
         'talent/candidate_ranking.html',
         {
             'applications': page_obj,
             'page_obj': page_obj,
-            'query': query
+            'query': query,
+            'rag_mode': _rag_mode
         }
     )
 
@@ -986,12 +1014,16 @@ def ranking_by_job(
         )
     )
 
+    applications = list(applications)
+    _rag_mode = _annotate_rag_status(applications)
+
     return render(
         request,
         'talent/ranking_by_job.html',
         {
             'job': job,
-            'applications': applications
+            'applications': applications,
+            'rag_mode': _rag_mode
         }
     )
 
@@ -1053,6 +1085,18 @@ def create_job(request):
         if form.is_valid():
 
             job = form.save()
+
+            # MIGRASI RAG (2026-11-29): tautkan ke lowongan penelitian bila dipilih (mode shadow/new).
+            from rag_integration.hooks import bind_job_if_requested
+            _bound, _bind_err = bind_job_if_requested(
+                job, form.cleaned_data.get("rag_vacancy_id"), user=request.user
+            )
+            if _bind_err:
+                messages.warning(
+                    request,
+                    "Linking to a research vacancy (new legal RAG) failed: "
+                    f"{_bind_err}. The job was still created; the new legal RAG will report UNAVAILABLE."
+                )
 
             try:
 

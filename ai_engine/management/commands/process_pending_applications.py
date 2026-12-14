@@ -405,6 +405,20 @@ class Command(BaseCommand):
                 )
             )
 
+        # MIGRASI RAG (2026-11-29): RAG hukum baru berjalan SETELAH pipeline lama (sukses maupun gagal),
+        # hasilnya disimpan di tabel terpisah. Mode legacy: no-op. Tidak pernah melempar, tidak mengubah
+        # ai_status/ai_score/ranking. Lihat rag_integration/hooks.py.
+        try:
+            from rag_integration.hooks import after_application_processed
+            after_application_processed(application)
+        except Exception as rag_error:  # noqa: BLE001
+            self.stdout.write(
+                self.style.WARNING(
+                    f"[WORKER] application {application.id}: "
+                    f"RAG baru dilewati ({type(rag_error).__name__})."
+                )
+            )
+
     # ------------------------------------------------------------------
     # Extraction stage
     # ------------------------------------------------------------------

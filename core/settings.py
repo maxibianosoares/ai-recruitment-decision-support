@@ -43,6 +43,12 @@ LOGIN_REDIRECT_URL = '/jobs/'
 # demonstration -- required positioning for the CSC pilot per Task H.
 PILOT_MODE = os.environ.get("PILOT_MODE", "False") == "True"
 
+# MIGRASI RAG (2026-11-29): mode integrasi RAG hukum baru. legacy (DEFAULT, perilaku lama persis) |
+# shadow (RAG baru jalan paralel, hasil disimpan TERPISAH, tidak memengaruhi skor/ranking resmi) |
+# new (RAG lama tidak dipakai di job/skor; hasil RAG baru ditampilkan). Nilai tak dikenal -> legacy.
+# Jangan aktifkan 'new' untuk rekrutmen sungguhan tanpa persetujuan eksplisit.
+RAG_MODE = os.environ.get("RAG_MODE", "legacy").strip().lower()
+
 
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_AGE = 1200  # 20 minutes

@@ -211,6 +211,12 @@ def run_benchmark():
                 "grounded":
                     grounded,
 
+                "actual_veto":
+                    result.get(
+                        "decision_status",
+                        actual
+                    ),
+
                 "correct":
                     correct
 

@@ -6,6 +6,7 @@ from rag.evidence_gate import EvidenceGate
 
 from ai_engine.services.local_llm import generate_json
 from rag.groundedness import groundedness_analyzer
+from rag.claim_guards import groundedness_veto
 
 from rag.question_decomposer import question_decomposer
 from rag.evidence_coverage import evidence_coverage
@@ -498,7 +499,13 @@ Return ONLY valid JSON.
                 grounded,
 
             "unsupported_claims":
-                unsupported_claims
+                unsupported_claims,
+
+            "decision_status":
+                groundedness_veto(
+                    coverage_status,
+                    grounded
+                )
 
         }
 

@@ -149,7 +149,8 @@ def compute_final_score(
     rule_eligible,
     skill_match_score,
     semantic_score,
-    rag_score=RAG_POLICY_SCORE_PLACEHOLDER
+    rag_score=RAG_POLICY_SCORE_PLACEHOLDER,
+    include_rag=True
 ):
     """
     Decision Fusion Formula — single source of truth for the final
@@ -196,6 +197,16 @@ def compute_final_score(
 
         final_score = min(final_score, 49)
 
+    elif not include_rag:
+
+        # MODE RAG 'new' (migrasi RAG 2026-11-29): suku RAG LAMA (20%) DIHILANGKAN sepenuhnya --
+        # bukan diganti placeholder 80, bukan di-skala ulang. Bobot 0.4/0.4 tetap apa adanya
+        # (nilai maksimum 80). Hasil RAG baru TIDAK memiliki skor numerik dan tidak masuk ke sini.
+        final_score = int(
+            (skill_match_score * 0.4)
+            + (semantic_score * 0.4)
+        )
+
     else:
 
         final_score = int(
@@ -240,6 +251,14 @@ def recruitment_pipeline(application):
         # decision relied on stays fixed even if the job's cached
         # context were ever recomputed later.
         rag_context = application.job.ai_rag_context or {}
+
+        # MIGRASI RAG (2026-11-29): pada mode 'new' konteks RAG LAMA tidak boleh masuk ke prompt LLM
+        # maupun ke skor. Hanya penanda eksplisit yang diteruskan (tanpa fallback diam-diam ke RAG lama).
+        from rag_integration import config as _rag_cfg
+        _rag_new_mode = _rag_cfg.get_mode() == "new"
+        if _rag_new_mode:
+            rag_context = {"rag_mode": "new", "legacy_rag": "NOT_USED",
+                           "evidence": [], "error": None}
 
         # =====================================
         # STEP 0 (TASK D, 2026-09-30)
@@ -622,7 +641,8 @@ def recruitment_pipeline(application):
             rule_eligible=rule_eligible,
             skill_match_score=skill_match_score,
             semantic_score=semantic_score,
-            rag_score=rag_score
+            rag_score=rag_score,
+            include_rag=not _rag_new_mode
         )
 
         # =====================================

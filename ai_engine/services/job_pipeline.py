@@ -2,7 +2,8 @@ from time import perf_counter
 from django.utils import timezone
 
 from .llm_job_parser import analyze_job_description, DEFAULT_JOB_PROFILE
-from .rag_screening_context import get_rag_screening_context
+# get_rag_screening_context diimpor LAZY di process_job (RAG lama memuat indeks FAISS saat import;
+# pada mode 'new' modul itu tidak boleh dimuat oleh jalur lowongan).
 from .language_detection import detect_language, TETUM_JOB_EXTRA_WORDS
 from .translation import translate_tetum_to_english
 
@@ -128,7 +129,14 @@ def process_job(job):
     # here degrades to an empty context (handled downstream by
     # recruitment_pipeline's fallback to the static placeholder
     # weight), it does not block job creation.
-    job.ai_rag_context = get_rag_screening_context(job.title)
+    from rag_integration import config as _rag_cfg
+    if _rag_cfg.get_mode() == "new":
+        # MODE NEW: RAG lama TIDAK dipakai (tanpa fallback diam-diam). Penanda eksplisit disimpan,
+        # sehingga recruitment_pipeline dapat membedakan "tidak dipakai" dari "gagal".
+        job.ai_rag_context = {"rag_mode": "new", "legacy_rag": "NOT_USED", "evidence": [], "error": None}
+    else:
+        from .rag_screening_context import get_rag_screening_context
+        job.ai_rag_context = get_rag_screening_context(job.title)
 
     # TASK E: small metadata only (no translated text, no migration),
     # kept inside the existing JSON field; every existing consumer reads

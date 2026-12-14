@@ -7,6 +7,8 @@ BENCHMARK_SET (env var):
   dynamic   questions generated from the vacancy-rules JSON for ALL vacancies
   combined  baseline + hngv (80)
   all       baseline + hngv + dynamic
+  institutions  questions generated for every institution built with `python -m rag.institutions build`
+            (files rag/evaluation/benchmark_<id>_2026_questions.json, HNGV excluded)
   generated questions from a file made by generate_vacancy_questions.py for ANY pack;
             path in env BENCHMARK_QUESTIONS_FILE (opt-in, never part of the others)
 Each set writes its own results file; the baseline results are never overwritten.
@@ -20,6 +22,7 @@ RESULT_FILES = {
     "combined": "benchmark_80_results.json",
     "all": "benchmark_all_results.json",
     "generated": "benchmark_generated_results.json",
+    "institutions": "benchmark_institutions_results.json",
 }
 
 
@@ -42,6 +45,15 @@ def _load_set_raw(name):
         return build_dynamic_questions()
     if name == "combined":
         return list(BENCHMARK_QUESTIONS) + list(HNGV_QUESTIONS)
+    if name == "institutions":
+        import json
+        from pathlib import Path
+        out = []
+        for f in sorted(Path(__file__).parent.glob("benchmark_*_2026_questions.json")):
+            out += json.loads(f.read_text(encoding="utf-8"))["questions"]
+        if not out:
+            raise SystemExit("No benchmark_<id>_2026_questions.json found; run `python -m rag.institutions build` first")
+        return out
     if name == "generated":
         import json
         path = os.environ.get("BENCHMARK_QUESTIONS_FILE")

@@ -111,11 +111,30 @@ def scope_results(claim, results):
     return kept or results
 
 
-def retrieve_scoped(claim, search, top_k=3, wide_k=10):
-    """search(query, top_k=n) -> list of {"text","score","source"}; returns top_k scoped results."""
-    if not identifiers(claim):
+def _mentions_codes(result, codes):
+    return all(c in _norm(result.get("text", "")).upper() for c in codes)
+
+
+def retrieve_scoped(claim, search, top_k=3, wide_k=10, max_k=300):
+    """search(query, top_k=n) -> list of {"text","score","source"}; returns top_k scoped results.
+
+    A vacancy code is an exact key, but dense retrieval cannot rank near-identical templated notices
+    by it: with 40 documents from four institutions the right institution's chunks can fall outside
+    the top `wide_k` (diagnosed 2026-11-24: CPI/23-27 questions returned HNGV chunks; a fact split
+    across two chunks reached the verifier as one half). So: if the top `wide_k` hold fewer than
+    `top_k` chunks that mention every named code, search deeper (`max_k`) and keep, in similarity
+    order, the chunks that mention the codes. Unchanged when the top `wide_k` are enough, and
+    unchanged when no chunk anywhere mentions the code (identifier_guard then decides).
+    """
+    codes = identifiers(claim)
+    if not codes:
         return search(claim, top_k=top_k)
-    return scope_results(claim, search(claim, top_k=wide_k))[:top_k]
+    first = search(claim, top_k=wide_k)
+    kept = [r for r in first if _mentions_codes(r, codes)]
+    if len(kept) >= top_k:
+        return kept[:top_k]
+    deep = [r for r in search(claim, top_k=max_k) if _mentions_codes(r, codes)]
+    return (deep or kept or first)[:top_k]
 
 
 # ---------------------------------------------------------------------------
@@ -195,3 +214,15 @@ def aggregate_status(evaluated):
         status = "partially_supported"
     return {"status": status, "coverage": coverage, "supported_claims": full,
             "partial_claims": part, "total_claims": total}
+
+
+def groundedness_veto(status, grounded):
+    """Decision rule V1 (pre-registered 25 Nov 2026).
+
+    A claim-level verdict of "supported" is withdrawn (returned as "unsupported")
+    when the groundedness check of the generated answer reports grounded=False.
+    Every other status is returned unchanged; the rule never raises a status.
+    """
+    if status == "supported" and grounded is False:
+        return "unsupported"
+    return status

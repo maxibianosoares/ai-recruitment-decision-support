@@ -85,7 +85,8 @@ class Scoping(unittest.TestCase):
             calls.append(top_k)
             return self.R
         out = g.retrieve_scoped("CPI/2/2026 medical?", search, top_k=3)
-        self.assertEqual(calls, [10])
+        # 2026-11-24: fewer than top_k scoped chunks in the top 10 -> one deeper search (max_k=300)
+        self.assertEqual(calls, [10, 300])
         self.assertEqual(len(out), 1)
         calls.clear()
         g.retrieve_scoped("no code here", search, top_k=3)

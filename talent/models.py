@@ -577,3 +577,75 @@ class HumanDecision(models.Model):
 
     def __str__(self):
         return f"{self.application} -> {self.decision}"
+
+# =========================================================================
+# RAG BARU (legal-only) -- TABEL TERPISAH, nullable/opsional, tidak menyentuh
+# kolom/tabel lama (ai_rag_context, ai_score, dst.). Lihat rag_integration/ dan
+# research_data/rag_migration/PHASE_2_INTEGRATION_DESIGN.md. Rollback: migrate talent 0013.
+# =========================================================================
+
+class RagVacancyBinding(models.Model):
+    """Menautkan satu Job ke lowongan penelitian ber-ID persyaratan terverifikasi. Tanpa baris ini -> UNAVAILABLE."""
+
+    job = models.OneToOneField(Job, on_delete=models.CASCADE, related_name="rag_binding")
+    vacancy_id = models.CharField(max_length=64)
+    manifest_version = models.CharField(max_length=20, blank=True, default="")
+    bound_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    note = models.CharField(max_length=255, blank=True, default="")
+    bound_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.job_id} -> {self.vacancy_id}"
+
+
+class RagCandidateEvidence(models.Model):
+    """Paket bukti kandidat TERSTRUKTUR untuk Stage B. Provenans wajib diizinkan; profil LLM tidak boleh dipakai."""
+
+    application = models.OneToOneField(Application, on_delete=models.CASCADE, related_name="rag_evidence")
+    provenance = models.CharField(max_length=40)
+    synthetic = models.BooleanField(default=False)
+    source_ref = models.CharField(max_length=120, blank=True, default="")
+    payload = models.JSONField(default=dict)
+    sha256 = models.CharField(max_length=64, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"evidence app={self.application_id} {self.provenance}"
+
+
+class RagAssessment(models.Model):
+    """Hasil RAG baru per aplikasi dan mode (shadow/new). Terpisah dari hasil RAG lama; tidak memengaruhi ai_score."""
+
+    application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name="rag_assessments")
+    mode = models.CharField(max_length=10)
+    status = models.CharField(max_length=30)
+    human_review_required = models.BooleanField(default=True)
+    vacancy_id = models.CharField(max_length=64, blank=True, default="")
+    input_fingerprint = models.CharField(max_length=64)
+    run_id = models.CharField(max_length=32, blank=True, default="")
+    payload = models.JSONField(default=dict)
+    versions = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ("application", "mode", "input_fingerprint")
+        ordering = ["-id"]
+
+    def __str__(self):
+        return f"rag {self.mode} app={self.application_id} {self.status}"
+
+
+class RagDraftVacancy(models.Model):
+    """Per-job DRAFT requirement register (unverified). Stored apart from vacancy_requirements.json; never used as a hard filter."""
+
+    job = models.OneToOneField(Job, on_delete=models.CASCADE, related_name="rag_draft")
+    status = models.CharField(max_length=30, default="DRAFT_PENDING_REVIEW")
+    requirements = models.JSONField(default=list)
+    source_sha256 = models.CharField(max_length=64, blank=True, default="")
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    note = models.CharField(max_length=255, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"draft job={self.job_id} {self.status} ({len(self.requirements)} requirements)"
